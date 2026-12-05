@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Physio AI: a scroll-through prototype of one guided exercise session.">
+<meta charset="utf-8">
+<title>Physio AI scroll prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+/* Layout: one tall page with a pinned stage. Portrait steps: one fixed phone with the caption beside it. Landscape steps: one fixed, larger sideways phone on top with the caption underneath. Scrolling moves through the flow; the buttons on the screens can also be clicked. */
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #14203a;
+  --muted: #5a6a85;
+  --line: #dde3ee;
+  --accent: #2081F6;
+  --bezel: #15181e;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --num: "Montserrat", "Manrope", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141d; --surface: #182030; --ink: #eaf0fb; --muted: #9bacc8; --line: #2a3650;
+    --accent: #4a9bff; --bezel: #05070b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141d; --surface: #182030; --ink: #eaf0fb; --muted: #9bacc8; --line: #2a3650;
+  --accent: #4a9bff; --bezel: #05070b;
+  color-scheme: dark;
+}
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  box-sizing: border-box; overflow-x: clip;
+}
+.runway { position: relative; }
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; padding-block: 14px; }
+.app { position: relative; height: 100%; max-width: 1360px; margin: 0 auto; }
+.card { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform, opacity; transform-origin: 50% 50%; container-type: inline-size; }
+.card.portrait { box-sizing: border-box; border: 8px solid var(--bezel); border-radius: 44px; overflow: hidden; background: #fff;
+  box-shadow: 0 18px 40px rgba(20,32,58,.18), 0 2px 6px rgba(20,32,58,.12); }
+.card.land { border-radius: 6.2% / 12.7%; overflow: hidden; background: var(--bezel); box-shadow: 0 14px 30px rgba(20,32,58,.22); }
+.screen { position: relative; width: 100%; height: 100%; overflow: hidden; background: #fff; border-radius: 36px; }
+.sheet { position: relative; width: 100%; will-change: transform; }
+.sheet img, .land > img { display: block; width: 100%; user-select: none; -webkit-user-drag: none; }
+.land > img { height: 100%; position: absolute; inset: 0; transform: scale(1.022); } /* crops the white margin around the phone in the source images */
+.land > img.f { opacity: 0; }
+.land > img.f.on { opacity: 1; }
+.hot { position: absolute; z-index: 2; padding: 0; margin: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; pointer-events: none; }
+.card.live .hot { pointer-events: auto; }
+.card.live .hot:hover { box-shadow: 0 0 0 2px var(--accent); background: rgba(32,129,246,.1); }
+.hot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lbl { position: absolute; z-index: 1; transform: translate(-50%, -50%); font-family: var(--num); font-size: 4.44cqw; line-height: 1; white-space: nowrap; pointer-events: none; }
+.lbl.home { color: #2b2c30; font-weight: 600; }
+.lbl.next { color: #fff; font-weight: 500; display: flex; align-items: center; gap: 2.86cqw; }
+.lbl.next img { width: 4.85cqw; height: 5.35cqw; display: block; }
+.cue { position: absolute; left: 0; right: 0; height: 0; z-index: 4; pointer-events: none; opacity: 0; }
+.cue i { position: absolute; top: 0; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(32,129,246,.32); }
+.cue i.head { width: 9.5cqw; height: 9.5cqw; background: radial-gradient(circle, rgba(32,129,246,.78), rgba(32,129,246,.5)); border: .5cqw solid rgba(255,255,255,.85); box-shadow: 0 0 0 1cqw rgba(32,129,246,.16); }
+.ring { position: absolute; z-index: 3; border-radius: 16px; border: 3px solid var(--accent); pointer-events: none; opacity: 0; box-sizing: border-box; }
+.card.tap .ring { animation: ring 1.1s ease-out infinite; }
+@keyframes ring { 0% { transform: scale(.94); opacity: .95; } 100% { transform: scale(1.14); opacity: 0; } }
+.num {
+  position: absolute; left: 87.58%; top: 61.4%; margin: 0; line-height: 1; transform: translate(-50%, -50%);
+  font-family: var(--num); font-weight: 700; font-size: 26.06cqw; color: #fff; pointer-events: none; font-variant-numeric: lining-nums tabular-nums; z-index: 1;
+}
+.cap { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
+.eyebrow { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
+.capmain { display: flex; flex-direction: column; gap: 10px; }
+h1 { margin: 0; font-size: 26px; line-height: 1.15; text-wrap: balance; font-weight: 800; letter-spacing: -.01em; }
+.line { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.45; max-width: 60ch; min-height: 1.45em; }
+.meta { display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px; color: var(--muted); }
+.track { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; flex: 1; }
+.track i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.hint { font-size: 12px; color: var(--muted); margin: 0; transition: opacity .3s; }
+.topbar { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 20; }
+.topbar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 860px) {
+  .pin { padding-block: 8px; }
+  h1 { font-size: 20px; }
+  .line { font-size: 14px; }
+  .cap { gap: 6px; }
+  .capmain { gap: 6px; }
+  .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hint { transition: none; } .card.tap .ring { animation: none; opacity: .9; } }
+</style>
+
+<div class="topbar" aria-hidden="true"><i id="topfill"></i></div>
+<div class="runway" id="runway">
+  <div class="pin">
+    <div class="app" id="app">
+      <div class="cap" id="cap">
+        <div class="eyebrow">Physio AI &middot; exercise session</div>
+        <div class="capmain" id="capmain">
+          <h1 id="title">Home</h1>
+          <p class="line" id="line"></p>
+        </div>
+        <div class="meta"><span id="count">Step 1 of 15</span><span class="track"><i id="fill"></i></span></div>
+        <p class="hint" id="hint">Scroll to move through the flow, or tap the buttons on the screen.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // kind: portrait = the one fixed phone; land = sideways phone, the image already includes its frame.
+  // hold = screens of scroll spent on the step. hot = tappable boxes in % of the image: [x1, y1, x2, y2, target, label]. primary = the one the tap hint points at.
+  var STEPS = [
+    { id: "home", img: "home.png", kind: "portrait", name: "Home", line: "The whole screen scrolls by, then Start is on today's card.", hold: 1.7, pan: 1, primary: 0, hot: [[16.4, 40.5, 75.9, 42.4, "exercise-card", "Start"]] },
+    { id: "exercise-card", img: "exercise-card.png", kind: "portrait", name: "Exercise card: Knee Flexing", line: "Swipe to switch exercises. Start begins this one, Later goes back to Home, no guilt.", hold: 1.8, pan: 3, scroll: [.54, .82], cue: [.05, .5], cueY: 29, tapAt: .84, primary: 1, hot: [[6.3, 90.3, 33.7, 95.8, "home", "Later"], [36.7, 90.3, 94, 95.8, "pause-tip", "Start"]] },
+    { id: "pause-tip", img: "pause-tip.png", kind: "portrait", name: "Hurts? Tap pause.", line: "Next goes to the instructions.", hold: .6, primary: 0, hot: [[6, 88.8, 94, 95.7, "instructions", "Next"]] },
+    { id: "instructions", img: "instructions.png", kind: "portrait", name: "Knee Straightening", line: "Keep a chair ready.", hold: .6, primary: 0, hot: [[6, 88.8, 94, 95.7, "setup-phone", "Next"]] },
+    { id: "setup-phone", img: "setup-phone.png", kind: "portrait", name: "Set up the phone", line: "Next, then the phone turns sideways.", hold: .6, primary: 0, hot: [[6, 87.8, 94, 94.6, "push-chair", "Next"]] },
+    { id: "push-chair", img: "push-chair.png", kind: "land", name: "Push the chair back", line: "Uncle pushes the chair back.", hold: .45, hot: [] },
+    { id: "chair-in-place", img: "chair-in-place.png", kind: "land", name: "Chair is in place", line: "Next moves on.", hold: .5, primary: 0, hot: [[79, 69, 95.6, 81, "hold-position", "Next"]] },
+    { id: "hold-position", img: "hold-position.png", kind: "land", name: "Hold at the marked position", line: "Uncle holds her knee and ankle.", hold: .45, hot: [] },
+    { id: "lift-foot", img: "lift-foot.png", kind: "land", name: "Lift the foot", line: "She lifts her foot to the ring.", hold: .45, hot: [] },
+    { id: "reps-a", img: "", kind: "land", name: "Counting reps", line: "Pause is there any time it hurts. After 5 lifts it moves on.", count: 5, slot: .42, hot: [] },
+    { id: "rest", img: "rest.png", kind: "land", name: "Rest", line: "A 30-second rest. After 30 seconds the next 5 begin.", hold: .45, hot: [] },
+    { id: "reps-b", img: "", kind: "land", name: "Counting reps, next 5", line: "Pause is there any time it hurts. After the 10th lift it moves on.", count: 5, slot: .42, hot: [] },
+    { id: "well-done", img: "well-done.png", kind: "land", name: "Well done!", line: "It moves on after 2 seconds.", hold: .45, hot: [] },
+    { id: "summary", img: "summary.png", kind: "land", name: "How today went", line: "Next exercise, or Home.", hold: .5, primary: 0, hot: [[50.8, 71.7, 77.3, 84.6, "after-card", "Next exercise"], [78.7, 71.7, 95.1, 84.6, "after-card", "Home"]] },
+    { id: "after-card", img: "after-card.png", kind: "portrait", name: "Back in her hands: New best lift!", line: "Swipe for the next exercise, or go Home.", hold: 1.8, pan: 3, scroll: [.54, .82], cue: [.05, .5], cueY: 31, tapAt: .84, primary: 0,
+      labels: [["home", 19.84, 94.15, "Home"], ["next", 65.3, 94.15, "Next"]],
+      hot: [[6, 91.3, 33.7, 97, "home", "Home"], [36.8, 91.3, 93.9, 97, "@next", "Next"]] }
+  ];
+  // Frames of her lower leg going up (same camera, only her leg, the helper's hands and the ring change). Taken from rest-reps-leg-moving.mp4, 1.8 s to 3.8 s.
+  var LEG = 11;
+  var TRANS = .34, N = STEPS.length;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var app = $("app"), runway = $("runway"), cap = $("cap");
+  function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  var byId = {};
+  STEPS.forEach(function (s, i) { s.i = i; byId[s.id] = s; });
+
+  // Cards
+  STEPS.forEach(function (s) {
+    var c = document.createElement("div");
+    c.className = "card " + s.kind;
+    if (s.kind === "portrait") {
+      var scr = document.createElement("div"); scr.className = "screen";
+      var sh = document.createElement("div"); sh.className = "sheet";
+      var im = document.createElement("img"); im.src = "screens/" + s.img; im.alt = s.name; im.draggable = false;
+      im.addEventListener("load", function () { measure(); });
+      sh.appendChild(im);
+      s.sheet = sh; s.scr = scr;
+      if (s.labels) s.labels.forEach(function (l) {
+        var e = document.createElement("div"); e.className = "lbl " + l[0]; e.style.left = l[1] + "%"; e.style.top = l[2] + "%";
+        e.appendChild(document.createTextNode(l[3]));
+        if (l[0] === "next") { var ar = document.createElement("img"); ar.src = "screens/arrow.png"; ar.alt = ""; e.appendChild(ar); }
+        sh.appendChild(e);
+      });
+      if (s.cue) {
+        var cu = document.createElement("div"); cu.className = "cue"; cu.style.top = s.cueY + "%";
+        s.cueDots = [];
+        [[6.5, .42], [4.8, .3], [3.2, .2]].forEach(function (d) { var i = document.createElement("i"); i.style.width = i.style.height = d[0] + "cqw"; i.dataset.a = d[1]; cu.appendChild(i); s.cueDots.push(i); });
+        var hd = document.createElement("i"); hd.className = "head"; cu.appendChild(hd); s.cueHead = hd; s.cueEl = cu;
+        sh.appendChild(cu);
+      }
+      addHot(s, sh);
+      scr.appendChild(sh); c.appendChild(scr);
+    } else if (s.count) {
+      s.frames = [];
+      for (var k = 0; k < LEG; k++) {
+        var f = document.createElement("img"); f.className = "f"; f.alt = k === 0 ? s.name : ""; f.draggable = false;
+        f.src = "screens/leg-" + (k < 10 ? "0" : "") + k + ".jpg";
+        c.appendChild(f); s.frames.push(f);
+      }
+      s.frames[0].classList.add("on");
+      var n = document.createElement("div"); n.className = "num"; n.textContent = "5"; c.appendChild(n); s.numEl = n;
+    } else {
+      var im2 = document.createElement("img"); im2.src = "screens/" + s.img; im2.alt = s.name; im2.draggable = false;
+      c.appendChild(im2);
+      addHot(s, c);
+    }
+    app.appendChild(c); s.el = c;
+  });
+
+  function addHot(s, host) {
+    s.hot.forEach(function (h, k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "hot"; b.setAttribute("aria-label", h[5]);
+      pos(b, h);
+      b.addEventListener("click", function (e) { e.stopPropagation(); goTo(h[4]); });
+      host.appendChild(b);
+      if (k === s.primary) { var r = document.createElement("div"); r.className = "ring"; pos(r, h); host.appendChild(r); }
+    });
+  }
+  function pos(el, h) { el.style.left = h[0] + "%"; el.style.top = h[1] + "%"; el.style.width = (h[2] - h[0]) + "%"; el.style.height = (h[3] - h[1]) + "%"; }
+
+  // Geometry: one portrait size and one landscape size for the whole page.
+  var G = null, vh = 0, totalPx = 0;
+  var AR_L = 1804 / 872, AR_P = 804 / 1748, BZ = 8;
+  function geom() {
+    var W = app.clientWidth, H = app.clientHeight, mobile = window.innerWidth <= 860;
+    var capH = mobile ? 150 : 150, capW = 340;
+    var availH = H - capH - 12;
+    var wl = Math.min(W, availH * AR_L), hl = wl / AR_L;
+    var hp = mobile ? H - capH - 8 : H - 4;
+    var wp = (hp - 2 * BZ) * AR_P + 2 * BZ;
+    var P = { w: wp, h: hp, cy: mobile ? hp / 2 + 2 : H / 2 };
+    var x0 = (W - (wp + 48 + capW)) / 2;
+    P.cx = mobile ? W / 2 : x0 + wp / 2;
+    var L = { w: wl, h: hl, cx: W / 2, cy: mobile ? (H - capH) / 2 : 6 + hl / 2 };
+    var ch = cap.offsetHeight || 150;
+    var capP = mobile ? { l: 0, t: H - capH, w: W } : { l: x0 + wp + 48, t: (H - ch) / 2, w: capW };
+    var capL = mobile ? { l: 0, t: H - capH, w: W } : { l: (W - wl) / 2, t: 6 + hl + 14, w: wl };
+    G = { W: W, H: H, P: P, L: L, capP: capP, capL: capL, mobile: mobile };
+  }
+  function fit() {
+    geom();
+    STEPS.forEach(function (s) {
+      var g = s.kind === "portrait" ? G.P : G.L;
+      s.el.style.width = g.w + "px"; s.el.style.height = g.h + "px";
+      if (s.kind === "portrait") s.el.style.borderRadius = Math.round(g.w * .108) + "px";
+      if (s.scr) s.scr.style.borderRadius = Math.max(0, Math.round(g.w * .108) - BZ) + "px";
+    });
+    measure();
+  }
+  function measure() {
+    STEPS.forEach(function (s) { if (s.sheet) s.over = Math.max(0, s.sheet.offsetHeight - s.scr.clientHeight); });
+  }
+  function layout() {
+    vh = window.innerHeight;
+    var y = 0;
+    STEPS.forEach(function (s, i) {
+      var hold = s.count ? s.count * s.slot : s.hold;
+      s.holdPx = hold * vh; s.slotPx = (s.slot || 0) * vh; s.start = y;
+      y += s.holdPx + (i < N - 1 ? TRANS * vh : 0);
+    });
+    totalPx = y;
+    runway.style.height = (y + vh) + "px";
+  }
+
+  function center(kind) { var g = kind === "portrait" ? G.P : G.L; return g; }
+  function place(s, d, nextKind, prevKind, next, prev) {
+    var el = s.el;
+    if (Math.abs(d) >= 1) { el.style.visibility = "hidden"; return; }
+    el.style.visibility = "visible";
+    var own = center(s.kind), cx = own.cx, cy = own.cy, rot = 0, sc = 1, op = 1, dy = 0;
+    if (reduce) {
+      op = Math.abs(d) < .5 ? 1 : 0;
+    } else if (d >= 0) { // leaving
+      var e = smooth(d);
+      if (nextKind && nextKind !== s.kind) {
+        var o = center(nextKind);
+        cx = lerp(own.cx, o.cx, e); cy = lerp(own.cy, o.cy, e);
+        rot = (s.kind === "portrait" ? -1 : 1) * e * 90;
+        sc = lerp(1, o.w / own.h, e) * 1; if (s.kind === "land") sc = lerp(1, o.h / own.w, e);
+        op = 1 - smooth(d * 1.6);
+      } else { op = 1 - smooth(d * 1.25); dy = -e * 14; sc = 1 - e * .03; }
+    } else { // arriving
+      var a = smooth(1 + d);
+      if (prevKind && prevKind !== s.kind) {
+        var o2 = center(prevKind);
+        cx = lerp(o2.cx, own.cx, a); cy = lerp(o2.cy, own.cy, a);
+        rot = (s.kind === "land" ? 1 : -1) * (1 - a) * 90;
+        sc = s.kind === "land" ? lerp(o2.h / own.w, 1, a) : lerp(o2.w / own.h, 1, a);
+        op = smooth((1 + d) * 1.6);
+      } else { op = smooth((1 + d) * 1.25); dy = (1 - a) * 14; sc = .97 + .03 * a; }
+    }
+    el.style.opacity = op;
+    el.style.transform = "translate(" + (cx - own.w / 2) + "px," + (cy - own.h / 2 + dy) + "px) rotate(" + rot + "deg) scale(" + sc + ")";
+    el.style.zIndex = d < 0 ? 2 : 1;
+  }
+
+  function setCount(s, k, t) {
+    var num = 5 - k;
+    if (s.numEl.textContent !== String(num)) s.numEl.textContent = num;
+    var tick = 0, op = 1;
+    if (!reduce) { tick = k === 0 ? 0 : (1 - smooth(t / .22)) * .16; op = k === 0 ? 1 : clamp(t / .14, 0, 1); }
+    s.numEl.style.opacity = op;
+    s.numEl.style.transform = "translate(-50%,-50%) scale(" + ((1 + tick) * .965) + "," + (1 + tick) + ")";
+    // Her leg goes up and comes back down once per number: frames 0..10 forward, then back.
+    var u = reduce ? 0 : Math.sin(Math.PI * clamp(t, 0, 1));
+    var p = u * (LEG - 1), i = Math.min(LEG - 2, Math.floor(p)), fr = p - i;
+    for (var j = 0; j < LEG; j++) {
+      var o = j <= i ? 1 : (j === i + 1 ? fr : 0);
+      var im = s.frames[j];
+      if (j === 0) o = 1;
+      im.style.opacity = o;
+    }
+  }
+
+  // Swipe cue: a soft blue dot with a short trail slides right to left across the card, twice.
+  function cueApply(c, q) {
+    var u1 = (q - 0) / .42, u2 = (q - .5) / .42, u, on = 0;
+    if (u1 >= 0 && u1 <= 1) { u = u1; on = 1; } else if (u2 >= 0 && u2 <= 1) { u = u2; on = 1; } else u = 0;
+    if (!on) { c.cueEl.style.opacity = 0; return; }
+    var e = smooth(u), x = lerp(82, 18, e);
+    c.cueEl.style.opacity = Math.min(u / .15, (1 - u) / .2, 1);
+    c.cueHead.style.left = x + "%";
+    c.cueDots.forEach(function (d, k) { d.style.left = (x + (k + 1) * 4.6 * (.4 + .6 * e)) + "%"; d.style.opacity = d.dataset.a; });
+  }
+  function replayCue(c) {
+    c.replayT0 = performance.now();
+    (function loop() {
+      var q = (performance.now() - c.replayT0) / 2400;
+      if (q >= 1) { c.replayT0 = 0; cueApply(c, 2); return; }
+      cueApply(c, q); requestAnimationFrame(loop);
+    })();
+  }
+
+  var shown = -1, liveIdx = -1;
+  function draw(y) {
+    var i = 0;
+    for (var j = N - 1; j >= 0; j--) { if (y >= STEPS[j].start) { i = j; break; } }
+    var s = STEPS[i], local = y - s.start, f;
+    if (i === N - 1 || local <= s.holdPx) f = i;
+    else f = i + smooth((local - s.holdPx) / (TRANS * vh));
+    for (var k = 0; k < N; k++) place(STEPS[k], f - k, k < N - 1 ? STEPS[k + 1].kind : null, k > 0 ? STEPS[k - 1].kind : null);
+    var near = Math.round(f), q = Math.abs(f - near);
+    // portrait screens that are taller than the phone scroll inside it: down, back up, then the tap hint on the button
+    STEPS.forEach(function (c, k) {
+      var p = k < i ? 1 : k > i ? 0 : clamp(local / c.holdPx, 0, 1);
+      if (c.sheet) {
+        var t = 0;
+        if (c.pan === 1 && c.over > 0) t = p < .4 ? smooth(p / .4) : p < .78 ? 1 - smooth((p - .4) / .38) : 0; // down, then back up to the top
+        else if (c.pan === 2 && c.over > 0) t = smooth((p - .1) / .5); // top first, then down to the buttons
+        else if (c.pan === 3 && c.over > 0) t = smooth((p - c.scroll[0]) / (c.scroll[1] - c.scroll[0])); // swipe cue at the top first, then down to the buttons
+        c.sheet.style.transform = "translateY(" + (-t * c.over) + "px)";
+      }
+      if (c.cue && !c.replayT0) cueApply(c, (p - c.cue[0]) / (c.cue[1] - c.cue[0]));
+      if (c.primary !== undefined) c.el.classList.toggle("tap", k === near && p > (c.tapAt || (c.pan === 1 ? .78 : c.pan === 2 ? .66 : .6)) && f === near);
+      c.el.classList.toggle("live", k === near && q < .08);
+    });
+    STEPS.forEach(function (c, k) {
+      if (!c.count) return;
+      var lk, lt;
+      if (k < i) { lk = c.count - 1; lt = 1; }
+      else if (k > i) { lk = 0; lt = 0; }
+      else {
+        var lo = clamp(local, 0, c.holdPx - 1e-3);
+        lk = Math.min(c.count - 1, Math.floor(lo / c.slotPx)); lt = (lo - lk * c.slotPx) / c.slotPx;
+        if (local > c.holdPx) { lk = c.count - 1; lt = 1; }
+      }
+      setCount(c, lk, lt);
+    });
+    // caption: text follows the nearest screen; position follows the layout (beside the portrait phone, under the sideways one)
+    if (near !== shown) {
+      shown = near; var st = STEPS[near];
+      $("title").textContent = st.name; $("line").textContent = st.line;
+      $("count").textContent = "Step " + (near + 1) + " of " + N;
+    }
+    var i0 = Math.floor(f), fr0 = f - i0, k0 = STEPS[i0].kind === "land" ? 1 : 0, k1 = STEPS[Math.min(N - 1, i0 + 1)].kind === "land" ? 1 : 0;
+    var lay = reduce ? (STEPS[near].kind === "land" ? 1 : 0) : k0 + (k1 - k0) * fr0;
+    var cl = lerp(G.capP.l, G.capL.l, lay), ct = lerp(G.capP.t, G.capL.t, lay), cw = lerp(G.capP.w, G.capL.w, lay);
+    cap.style.transform = "translate(" + cl + "px," + ct + "px)"; cap.style.width = cw + "px";
+    cap.style.opacity = reduce ? 1 : clamp((.5 - q) * 4, 0, 1);
+    var prog = totalPx ? clamp(y / totalPx, 0, 1) : 0;
+    $("fill").style.transform = "scaleX(" + prog + ")";
+    $("topfill").style.transform = "scaleX(" + prog + ")";
+    $("hint").style.opacity = y > vh * .15 ? 0 : 1;
+  }
+
+  var curY = 0, targetY = 0, raf = 0;
+  function readScroll() { return clamp(window.scrollY || document.documentElement.scrollTop || 0, 0, totalPx); }
+  function tick() {
+    raf = 0;
+    var diff = targetY - curY;
+    if (reduce || Math.abs(diff) < .4) curY = targetY; else curY += diff * .25;
+    draw(curY);
+    if (curY !== targetY) raf = requestAnimationFrame(tick);
+  }
+  function onScroll() { targetY = readScroll(); if (!raf) raf = requestAnimationFrame(tick); }
+  function goTo(id) {
+    if (id === "@next") { replayCue(byId["after-card"]); return; }
+    var s = byId[id]; if (!s) return;
+    window.scrollTo({ top: s.start + 2, behavior: reduce ? "auto" : "smooth" });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { layout(); fit(); shown = -1; onScroll(); });
+
+  layout(); fit();
+  targetY = curY = readScroll();
+  draw(curY);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); draw(curY); });
+  window.__v3 = {
+    total: function () { return totalPx; }, steps: STEPS, G: function () { return G; },
+    // test hook: draw a position without waiting for the smoothing
+    at: function (y) { curY = targetY = y; draw(y); },
+    rect: function (i) { var r = STEPS[i].el.getBoundingClientRect(); return [Math.round(r.width * 10) / 10, Math.round(r.height * 10) / 10]; }
+  };
+})();
+</script>
