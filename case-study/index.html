@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Physio AI Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+:root{
+  --ink:#111; --body:#4A5061; --cap:#6B7080; --blue:#2081F6; --btn:#2160D6; --p1:#F4F8FD; --p2:#E8EFFC; --line:#DDE5F2;
+  --bezel:#15181e; --r:28px; --col:min(1220px,max(61vw,min(83vw,1000px)));
+  --fs-pt:clamp(15px,1.02vw,20px); --fs-cap:clamp(13px,.84vw,16px); --gap:clamp(14px,1.2vw,24px);
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --num:"Montserrat","Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--body);font-family:var(--font);font-size:var(--fs-pt);line-height:1.45;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,figure,blockquote,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+h2{color:var(--ink);font-weight:700;font-size:clamp(26px,2.1vw,42px);line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+h3{color:var(--ink);font-weight:700;font-size:clamp(19px,1.45vw,28px);line-height:1.2;letter-spacing:-.01em}
+.eyebrow{font-size:clamp(12px,.84vw,16px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:clamp(8px,.8vw,14px)}
+.sec{padding:clamp(48px,4.6vw,92px) 0}
+.sec.tight{padding-top:0}
+.wrap{width:var(--col);margin:0 auto}
+.block{margin-top:clamp(28px,3vw,56px)}
+.block2{margin-top:clamp(48px,5vw,96px)}
+.pts{display:grid;gap:clamp(8px,.8vw,14px)}
+.pts li{position:relative;padding-left:1.2em;font-size:var(--fs-pt);line-height:1.4}
+.pts li::before{content:"";position:absolute;left:0;top:.56em;width:.42em;height:.42em;border-radius:50%;background:var(--blue)}
+.pts b{color:var(--ink);font-weight:700}
+.cap{font-size:var(--fs-cap);color:var(--cap);line-height:1.35;margin-top:clamp(8px,.8vw,14px)}
+.fcard{background:var(--p1);border-radius:var(--r);padding:clamp(20px,1.9vw,32px)}
+.fcard .n{font:700 clamp(13px,.9vw,16px) var(--font);letter-spacing:.1em;color:var(--blue)}
+.fcard h3{font-size:clamp(18px,1.25vw,24px);font-weight:600;margin-top:clamp(22px,2.4vw,46px)}
+.fcard p{font-size:var(--fs-cap);color:var(--cap);margin-top:6px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.fcard.pic{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.fcard .ph{aspect-ratio:1804/872;background:#fff;overflow:hidden;border:1px solid var(--p2);border-bottom:0;border-radius:var(--r) var(--r) 0 0}
+.fcard .ph img{width:100%;height:100%;max-width:none;object-fit:cover}
+.fcard .ph.fit img{object-fit:contain}
+.fcard .tx{padding:clamp(14px,1.2vw,22px)}
+.fcard.cal{display:flex;justify-content:space-between;gap:var(--gap);padding-bottom:0;overflow:hidden}
+.calshot{flex:none;width:min(46%,280px);aspect-ratio:804/1150;overflow:hidden;border-radius:22px 22px 0 0;box-shadow:0 0 0 1px var(--line),0 10px 24px rgba(20,32,58,.12);align-self:flex-end}
+.calshot img{width:100%;max-width:none}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+.bcard{background:var(--p1);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.bcard.s7{grid-column:span 7}.bcard.s5{grid-column:span 5}
+.bph{height:clamp(220px,24vw,400px);background:#fff;border:1px solid var(--p2);border-bottom:0;border-radius:var(--r) var(--r) 0 0;overflow:hidden}
+.bcard.s7 .bph{height:auto;aspect-ratio:1804/872}
+.bcard.s5 .bph{height:auto;flex:1 1 0;min-height:200px}
+.bph img{width:100%;height:100%;max-width:none;object-fit:cover}
+.bph.fit img{object-fit:contain}
+.bcard.s8{grid-column:span 8}.bcard.s4{grid-column:span 4}
+.bcard.s8 .bph{height:auto;aspect-ratio:auto}.bcard.s8 .bph img{height:auto;display:block}
+.bcard.s4 .bph{height:auto;flex:1 1 0;min-height:200px;position:relative}
+.bcard.s4 .bph img{position:absolute;inset:0}
+.bph.pad{padding:clamp(10px,1vw,18px)}.bcard.s4 .bph.pad img{inset:clamp(10px,1vw,18px);width:calc(100% - 2*clamp(10px,1vw,18px));height:calc(100% - 2*clamp(10px,1vw,18px))}
+.bcard .tx{padding:clamp(14px,1.2vw,22px)}
+.bcard .n{font:700 clamp(13px,.9vw,16px) var(--font);letter-spacing:.1em;color:var(--blue)}
+.bcard h3{font-size:clamp(17px,1.2vw,23px);font-weight:600;margin-top:6px}
+.bcard p{font-size:var(--fs-cap);color:var(--cap);margin-top:6px}
+.fcard.pic h3{margin-top:6px;font-size:clamp(16px,1.08vw,21px)}
+.lawrow{display:flex;gap:var(--gap);align-items:stretch}
+.lawrow .sh{min-width:0;width:auto;max-width:none !important}
+.fcard.law h3{margin-top:clamp(12px,1.2vw,20px)}
+.fcard .use{color:var(--ink);font-weight:600}
+.missing{display:none !important}
+
+/* notes */
+#notesBtn{position:fixed;right:20px;top:16px;z-index:50;font:700 14px var(--font);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer;display:flex;align-items:center;gap:8px}
+#notesBtn i{width:8px;height:8px;border-radius:50%;background:#C6CEDC}
+body.notes #notesBtn i{background:var(--blue)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{display:none;margin-top:clamp(24px,2.4vw,44px);border-left:3px solid var(--blue);padding:4px 0 4px 18px;font-size:clamp(15px,1vw,18px);line-height:1.5;color:var(--body);max-width:46em}
+.note b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+body.notes .note{display:block}
+body.notes .to-confirm{outline:1.5px dashed #9DB4DA;outline-offset:4px}
+
+/* Figma sheets: shown at half their pixels (they are 2x exports), never much larger */
+.sh{width:100%;height:auto}
+.figrow{display:flex;gap:var(--gap);align-items:flex-start}
+.figrow .sh{min-width:0}
+
+/* phone body */
+.phone{--h:560px;position:relative;height:var(--h);width:calc(var(--h)*.4735);flex:none;background:var(--bezel);border-radius:calc(var(--h)*.066);padding:calc(var(--h)*.0125);box-shadow:0 18px 40px rgba(20,32,58,.16),0 2px 6px rgba(20,32,58,.1)}
+.phone.tall{width:calc(var(--h)*.415);border-radius:calc(var(--h)*.058)}
+.phone.tall .scr{border-radius:calc(var(--h)*.047)}
+.phone.flat{box-shadow:0 6px 16px rgba(20,32,58,.12)}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;background:var(--bezel);border-radius:2px}
+.phone::before{left:-3px;top:19%;height:5%;box-shadow:0 calc(var(--h)*.085) 0 var(--bezel),0 calc(var(--h)*.16) 0 var(--bezel)}
+.phone::after{right:-3px;top:29%;height:11%}
+.scr{position:relative;width:100%;height:100%;border-radius:calc(var(--h)*.054);overflow:hidden;background:#fff;container-type:inline-size}
+.island{position:absolute;z-index:6;left:50%;top:calc(var(--h)*.0235);width:27%;height:calc(var(--h)*.03);margin-left:-13.5%;border-radius:99px;background:#000;pointer-events:none}
+.phone.tall .island{top:calc(var(--h)*.0225);height:calc(var(--h)*.026)}
+.sheet{position:relative;width:100%;will-change:transform}
+.sheet>img{width:100%;max-width:none;user-select:none;-webkit-user-drag:none}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:27.9cqw;background-size:100% auto;background-position:50% 100%;background-repeat:no-repeat;z-index:5}
+.statbar{position:absolute;left:0;right:0;top:0;height:13.2cqw;background-color:#fff;background-size:100% auto;background-position:50% 0;background-repeat:no-repeat;z-index:5;pointer-events:none}
+.ring{position:absolute;z-index:3;border-radius:16px;border:3px solid var(--blue);pointer-events:none;box-sizing:border-box;animation:ring 1.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.96);opacity:.95}100%{transform:scale(1.16,1.5);opacity:0}}
+.hot{position:absolute;z-index:4;padding:0;margin:0;border:0;border-radius:14px;background:transparent;cursor:pointer}
+.hot:hover{background:rgba(32,129,246,.1)}
+.landclip{aspect-ratio:1804/872;border-radius:6.2%/12.7%;overflow:hidden;background:var(--bezel)}
+.landclip>img{width:100%;height:100%;max-width:none;transform:scale(1.022)}
+
+/* dashboard image: one frame, image flush */
+.dframe{border-radius:1.7%/2.66%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(20,32,58,.1);position:relative}
+.dcrop{aspect-ratio:1568/1001;overflow:hidden;position:relative}
+.dcrop>img{width:106.25%;max-width:none;margin:-1.977% 0 0 -3.125%}
+.wcrop{aspect-ratio:1515/967;overflow:hidden}
+.wcrop>img{width:100.528%;max-width:none;margin:-.264% 0 0 -.264%}
+
+/* 1 intro */
+#intro{height:100vh;height:100svh;min-height:540px;display:flex}
+.intro{display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,3.4vh,44px) 0 clamp(16px,3vh,40px);gap:clamp(14px,2.6vh,34px);min-height:0}
+.ihead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,80px);align-items:end;flex:none}
+.ihead h1{color:var(--ink);font-weight:700;font-size:clamp(28px,min(3vw,5.6vh),58px);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+.ihead .ctx{font-size:clamp(14px,min(1.05vw,2.1vh),20px);line-height:1.4;color:var(--body);max-width:30em}
+.meta{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:4px clamp(12px,1.8vw,40px);margin-top:clamp(10px,1.8vh,22px)}
+.meta dt{font-size:clamp(10px,.68vw,13px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.meta dd{white-space:nowrap;font-size:clamp(11.5px,min(.9vw,1.8vh),17px);font-weight:600;color:var(--ink);line-height:1.3}
+.istage{flex:1 1 0;max-height:calc(var(--col)*.47);min-height:0;background:var(--p1);border-radius:clamp(22px,2vw,36px);container-type:size;display:flex;align-items:flex-end;justify-content:space-evenly;gap:2cqw;padding:0 3cqw 4.5cqh}
+.istage figure{display:flex;flex-direction:column;align-items:center;flex:none}
+.istage figcaption{font-size:clamp(11px,min(.9vw,1.7vh),17px);color:var(--cap);font-weight:600;margin-top:clamp(8px,2cqh,18px);white-space:nowrap}
+.ipic img{height:min(76cqh,28cqw);width:auto;aspect-ratio:1;mix-blend-mode:multiply;filter:brightness(1.035)}
+.laptop{width:min(46cqw,104cqh)}
+.laptop .lid{background:var(--bezel);border-radius:2.4%/3.7%;padding:1.5% 1.5% 1.7%}
+.laptop .dcrop{border-radius:1.7%/2.66%}
+.laptop .base{height:0;padding-top:1.9%;margin:0 -7%;background:#C9D0DC;border-radius:0 0 14px 14px/0 0 100% 100%;position:relative}
+.laptop .base::after{content:"";position:absolute;left:50%;top:0;width:14%;height:38%;margin-left:-7%;background:#AEB7C6;border-radius:0 0 8px 8px}
+.iphone .phone{--h:min(80cqh,38cqw)}
+
+/* 2 context */
+.trio{display:flex;gap:var(--gap);align-items:flex-start}
+.trio figure{min-width:0}
+.trio .im{border-radius:var(--r);overflow:hidden;background:var(--p1)}
+.trio .im img{width:100%;height:100%;object-fit:cover}
+.quote{font-size:clamp(24px,2.1vw,40px);line-height:1.18;font-weight:700;color:var(--ink);letter-spacing:-.02em;text-wrap:balance;max-width:20em}
+.quote+cite{display:block;font-style:normal;font-size:var(--fs-cap);margin-top:14px;color:var(--cap)}
+
+/* 3 research */
+.research{display:grid;grid-template-columns:minmax(0,560fr) minmax(0,760fr);gap:clamp(24px,3vw,56px);align-items:center}
+.research .people{max-width:620px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.tile{background:var(--p1);border-radius:var(--r);padding:clamp(20px,1.9vw,32px)}
+.tile .n{font:700 clamp(34px,2.7vw,52px)/1 var(--num);color:var(--blue);letter-spacing:-.03em}
+.tile .d{font-size:var(--fs-cap);color:var(--cap);margin-top:10px}
+.tile.q{grid-column:1/-1}
+.tile .qq{font-size:clamp(19px,1.45vw,27px);line-height:1.2;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+
+/* 4 challenge */
+#challenge p.big{font-size:clamp(25px,2.4vw,46px);line-height:1.18;font-weight:700;color:var(--ink);letter-spacing:-.02em;max-width:19em;text-wrap:balance}
+#challenge em{font-style:normal;color:var(--blue)}
+
+/* 6 what I made */
+.made{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center}
+.made .phone{--h:min(58vh,680px)}
+.made .phone.short{--h:calc(min(58vh,680px)*.8765)}
+#tabScr .view{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+#tabScr .view::-webkit-scrollbar{display:none}
+.tabbar .hot{top:4%;height:92%;width:25%}
+#tabBar{transition:transform .28s ease}
+#tabBar.away{transform:translateY(102%)}
+#tabView.fixed{overflow:hidden}
+.chips{display:grid;gap:10px;justify-items:start}
+.chip{font:700 clamp(15px,1vw,19px) var(--font);color:var(--ink);background:var(--p1);border:0;border-radius:99px;padding:.6em 1.15em;min-height:48px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--btn);color:#fff}
+#tabLine{margin-top:clamp(16px,1.6vw,28px);min-height:4.4em;max-width:16em}
+#tabLine b{color:var(--ink)}
+
+/* 7 session scene */
+#runway{position:relative}
+.pin{position:sticky;top:0;height:100vh;width:var(--col);margin:0 auto;padding:clamp(14px,2.4vh,30px) 0 clamp(10px,2vh,24px);display:grid;grid-template-columns:minmax(0,1fr) clamp(30px,3vw,56px) minmax(0,1.1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:clamp(12px,1.4vw,24px);row-gap:clamp(8px,1.6vh,18px);background:#fff}
+.pin header{grid-column:1/-1}
+.pin header h2{font-size:clamp(22px,1.7vw,30px)}
+.rail{grid-column:1/-1;display:flex;align-items:center}
+.railin{position:relative;display:flex;align-items:center;gap:clamp(6px,.8vw,14px)}
+#railFill{display:none}
+.railbtn{position:relative;font:600 clamp(15px,1.15vw,21px)/1.2 var(--font);color:#8C94A6;background:none;border:0;text-align:left;padding:0;cursor:pointer;display:flex;align-items:center;gap:clamp(6px,.8vw,14px);white-space:nowrap}
+.railbtn span{font:700 clamp(13px,.95vw,17px)/1 var(--num);width:clamp(30px,2.3vw,40px);height:clamp(30px,2.3vw,40px);border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;color:#8C94A6;box-shadow:inset 0 0 0 2px var(--p2)}
+.railbtn b{display:none}
+.railbtn.on b{display:inline}
+.railbtn:not(:last-child)::after{content:"";width:clamp(10px,2vw,36px);height:2px;background:var(--p2)}
+.railbtn.done:not(:last-child)::after{background:var(--btn)}
+.railbtn.done span{background:var(--p2);color:var(--btn);box-shadow:none}
+.railbtn.on{color:var(--ink);font-weight:800}
+.railbtn.on span{background:var(--btn);color:#fff;box-shadow:none}
+.left{display:flex;flex-direction:column;justify-content:center;min-height:0;min-width:0}
+.sayrow{height:clamp(78px,12.5vh,124px);display:flex;align-items:flex-end;justify-content:center;flex:none;padding-bottom:12px}
+.say{position:relative;border-radius:22px;padding:12px 22px 14px;max-width:min(100%,440px);background:var(--p2)}
+.say small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--btn);margin-bottom:2px}
+.say span{font-size:clamp(16px,1.15vw,21px);line-height:1.25;font-weight:700;color:var(--ink)}
+.say::after{content:"";position:absolute;left:50%;margin-left:-9px;bottom:-8px;width:18px;height:18px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.say.app{background:var(--btn)}
+.say.app small{color:#CFE0FF}.say.app span{color:#fff}
+.say.app::after{left:auto;right:-7px;bottom:50%;margin:0 0 -9px}
+.scenebox{position:relative;flex:0 1 min(44vh,520px);min-height:0}
+.scenebox>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;opacity:0;will-change:opacity;filter:brightness(1.03);-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 95%,transparent);mask-composite:intersect}
+.narr{height:clamp(34px,5.4vh,52px);flex:none;font-size:clamp(15px,1.05vw,19px);font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center}
+.thread{display:flex;align-items:center;justify-content:center}
+.thread i{display:block;width:100%;height:0;border-top:2px dashed var(--blue);position:relative}
+.thread i::after{content:"";position:absolute;right:0;top:-7px;width:10px;height:10px;border-top:2px solid var(--blue);border-right:2px solid var(--blue);transform:rotate(45deg)}
+.right{display:flex;flex-direction:column;min-height:0;min-width:0}
+#parea{position:relative;flex:1;min-height:0}
+.pcard{position:absolute;left:50%;top:50%;visibility:hidden;will-change:transform,opacity;transform-origin:50% 50%}
+.pcard.land{border-radius:6.2%/12.7%;overflow:hidden;background:var(--bezel);box-shadow:0 14px 30px rgba(20,32,58,.18);container-type:inline-size}
+.pcard.land>img{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.022);user-select:none;max-width:none}
+.pcard .ring{animation:none;opacity:0}
+.pcard.tap .ring{animation:ring 1.2s ease-out infinite}
+.repnum{position:absolute;left:87.58%;top:61.4%;line-height:1;transform:translate(-50%,-50%);font:700 26.06cqw/1 var(--num);color:#fff;font-variant-numeric:lining-nums tabular-nums;z-index:1}
+.lbl{position:absolute;z-index:1;transform:translate(-50%,-50%);font:600 4.44cqw/1 var(--num);white-space:nowrap;pointer-events:none}
+.lbl.home{color:#2b2c30}
+.lbl.next{color:#fff;font-weight:500;display:flex;align-items:center;gap:2.86cqw}
+.lbl.next img{width:4.85cqw;height:5.35cqw}
+.capbox{height:clamp(64px,10vh,92px);flex:none;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+#cap{font-size:clamp(14px,1.02vw,19px);line-height:1.3;color:var(--ink);font-weight:700;max-width:24em}
+#count{font:600 13px var(--num);color:#8C94A6;letter-spacing:.04em}
+.slist{display:none}
+
+/* 8 tries */
+.tries{--th:min(46vh,27vw,480px);display:grid;grid-template-columns:auto auto auto auto;grid-template-rows:auto var(--th) auto;justify-content:center;column-gap:clamp(16px,1.6vw,28px);row-gap:12px}
+.tside,.tstack{grid-row:2;display:grid;grid-template-rows:1fr 1fr;gap:20px;min-height:0}
+.tside{grid-column:1;max-width:190px;text-align:right}
+.tside>div{align-self:center}
+.tstack{grid-column:2}
+.tstack .tland{height:100%;width:auto}
+.tx1{font-size:clamp(11px,.78vw,14px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8C94A6}
+.tries .tx1.top{grid-row:1;text-align:center;align-self:end}
+.tries .phone{grid-row:2;--h:var(--th)}
+.tcap{grid-row:3;text-align:center}
+.tries h3{font-size:clamp(15px,1.05vw,20px);margin-top:4px}
+.tries p{font-size:var(--fs-cap);color:var(--cap);margin-top:4px}
+.finalx{font-size:clamp(12px,.84vw,15px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8C94A6;margin-bottom:12px}
+.tland{position:relative;aspect-ratio:1500/725;border-radius:7%/14.5%;background:var(--bezel);padding:1.5%;box-shadow:0 6px 16px rgba(20,32,58,.12)}
+.tland .in{position:relative;width:100%;height:100%;border-radius:5.6%/11.6%;overflow:hidden;container-type:inline-size;font-family:var(--num);color:#fff}
+.tland .in>img,.tland svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.tland .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(10,12,18,.82),rgba(10,12,18,0))}
+.tland .tpill{position:absolute;left:5%;top:9%;background:#fff;color:#1f2024;font-weight:500;font-size:4.2cqw;line-height:1;padding:2.2cqw 3.4cqw;border-radius:99px}
+.tland .tcount{position:absolute;left:5%;bottom:7%;font-weight:700;font-size:21cqw;line-height:.8}
+.tland .tcount small{font-weight:300;font-size:8.5cqw;opacity:.9}
+.tland .talmost{position:absolute;right:5%;bottom:22%;background:rgba(20,22,28,.72);font-weight:600;font-size:3.4cqw;line-height:1;padding:1.8cqw 3cqw;border-radius:99px;white-space:nowrap}
+.tland .tsmall{position:absolute;right:6%;bottom:6%;font-weight:700;font-size:8cqw;line-height:1}
+.tland .tsmall small{font-weight:300;font-size:4.2cqw}
+.tland .tpause{position:absolute;right:4%;top:8%;width:8cqw;height:8cqw;border-radius:50%;background:rgba(40,36,34,.7);display:flex;align-items:center;justify-content:center;gap:1.2cqw}
+.tland .tpause i{width:1.1cqw;height:3cqw;background:#fff;border-radius:1px}
+.tries .scr>img{width:100%;max-width:none}
+.strip{position:absolute;left:0;right:0;top:0;height:4.95cqw;z-index:2}
+.tisland{position:absolute;z-index:3;left:34.2%;width:31.4%;top:2.5cqw;height:9.3cqw;border-radius:99px;background:#000}
+.final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,72px);align-items:center}
+.final .finalx{color:var(--blue)}
+.final .landclip{width:100%;max-width:900px;box-shadow:0 14px 30px rgba(20,32,58,.18)}
+
+/* 9 dashboard */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--gap);align-items:center}
+.pair.single{grid-template-columns:minmax(0,900px);justify-content:center}
+.pair figcaption,.cap2{font-size:clamp(12px,.84vw,15px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8C94A6;margin-top:14px;text-align:center}
+.arrow{font:600 clamp(22px,1.8vw,34px) var(--num);color:var(--blue)}
+.linkbtn{font:700 var(--fs-pt) var(--font);color:var(--btn);background:none;border:0;border-bottom:2px solid var(--btn);padding:0 0 4px;cursor:pointer}
+.linkbtn::after{content:" +"}
+.linkbtn[aria-expanded="true"]::after{content:" −"}
+#viewer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
+#viewer.open{grid-template-rows:1fr}
+#viewer>div{overflow:hidden;min-height:0}
+.vwrap{width:min(100%,calc(80vh*1.566));margin:0 auto;padding:clamp(20px,2vw,36px) 2px 6px}
+.vhot{position:absolute;left:.7%;width:14.7%;height:5%;border:0;padding:0;background:transparent;border-radius:8px;cursor:pointer;z-index:2}
+.vhot:hover{background:rgba(33,96,214,.08)}
+.hint{font-size:var(--fs-cap);color:var(--cap);margin-top:14px}
+.vwrap .hint{text-align:center}
+
+/* 11 lo-fi and margins */
+.lofi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center}
+.shots{display:flex;align-items:center;gap:clamp(14px,1.5vw,26px)}
+.shot{position:relative;flex:none}
+.shot.p{--h:min(62vh,640px);height:var(--h);width:calc(var(--h)*.3995);border-radius:calc(var(--h)*.04);container-type:inline-size}
+.shot.p .clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #C9D0DC}
+#hiHome{box-shadow:0 0 0 1px #C9D0DC}
+.shot.p .clip img{width:100%;max-width:none}
+.shot.l{width:min(25vw,420px)}
+.shot.l>img{width:100%}
+.lab{position:absolute;right:100%;white-space:nowrap;font-size:clamp(13px,.95vw,16px);font-weight:700;color:var(--ink);transform:translateY(-50%);display:flex;align-items:center;gap:8px;line-height:1.2;text-align:right}
+.lab small{display:block;font-size:.86em;font-weight:600;color:#8C94A6}
+.lab::after{content:"";height:1px;background:#8C94A6;width:var(--w,40px);margin-right:calc(var(--in,0px) * -1);flex:none}
+.lab i{position:absolute;right:calc(var(--in,0px) * -1 - 3px);top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--ink)}
+.lab.rt{right:auto;left:100%;flex-direction:row-reverse;text-align:left}
+.lab.rt::after{margin-right:0;margin-left:calc(var(--in,0px) * -1)}
+.lab.rt i{right:auto;left:calc(var(--in,0px) * -1 - 3px)}
+.annL{padding-left:clamp(150px,13vw,200px)}
+.annLR{padding:0 clamp(110px,9vw,140px) 0 clamp(170px,14vw,210px)}
+.mg{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden;z-index:7}
+.mg i{position:absolute;background:rgba(229,72,77,.2);border:0 solid #E5484D}
+.shot.p .mg i{top:0;bottom:0;width:19.776%;border-left-width:1px;border-right-width:1px}
+.shot.p .mg .c1{left:5.97%}.shot.p .mg .c2{left:28.731%}.shot.p .mg .c3{left:51.493%}.shot.p .mg .c4{left:74.254%}
+.shot.l .mg{inset:2.2% 1.1%;border-radius:5.6%/11.6%}
+.shot.l .mg i{background:rgba(229,72,77,.42)}
+.shot.l .mg i:nth-child(1){left:0;top:0;bottom:0;width:2.75%}
+.shot.l .mg i:nth-child(2){right:0;top:0;bottom:0;width:2.75%}
+.shot.l .mg i:nth-child(3){left:0;right:0;top:0;height:5.97%}
+.shot.l .mg i:nth-child(4){left:0;right:0;bottom:0;height:5.97%}
+.mgnum{font:600 clamp(11px,.74vw,14px) var(--num);color:#E5484D;text-align:center;margin-top:8px;white-space:nowrap}
+.cg{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:3.6%/7.5%}
+.cg i{position:absolute;top:0;bottom:0;width:10.671%;background:rgba(229,72,77,.2);border:0 solid #E5484D;border-left-width:1px;border-right-width:1px}
+.gleg{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:var(--fs-pt)}
+.lofi2{display:flex;justify-content:center;align-items:center;gap:clamp(28px,4vw,80px)}
+.gleg li{display:flex;align-items:center;gap:10px}
+.gleg b{color:var(--ink)}
+.gleg i{width:18px;height:18px;border-radius:4px;background:rgba(229,72,77,.2);border:1px solid #E5484D;flex:none}
+.gleg i.c{background:#fff;border-style:dashed}
+.col{display:flex;flex-direction:column;align-items:center}
+.lablist{display:none;font-size:16px;margin-top:14px;color:var(--cap)}
+
+/* 12, 13, 14 */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,72px);align-items:center}
+.split.rev{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.split.pills{grid-template-columns:minmax(0,1fr) minmax(0,540px)}
+
+/* end */
+.end{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,72px)}
+.end h3{margin-bottom:clamp(12px,1.3vw,22px)}
+.thanks{text-align:center;padding:clamp(80px,9vw,150px) 24px clamp(90px,10vw,160px)}
+.thanks h2{font-size:clamp(34px,3.2vw,60px)}
+.thanks p{margin-top:16px;color:var(--cap);font-weight:600}
+
+@media (max-width:1100px){#notesBtn{right:10px;top:10px;padding:10px}#notesBtn span{display:none}}
+@media (max-width:1000px){
+  .railbtn{font-size:14px}
+  .lofi{grid-template-columns:1fr}
+  .lofi2{flex-direction:column}
+  .research{grid-template-columns:1fr}
+  .four{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  :root{--col:calc(100vw - 40px)}
+  #intro{height:auto;min-height:0;display:block}
+  .intro{padding:56px 0 24px}
+  .bcard.s7,.bcard.s5,.bcard.s8,.bcard.s4{grid-column:1/-1}.bcard.s4 .bph{min-height:420px}.lawrow{flex-direction:column}
+  .tries{display:flex;flex-direction:column;align-items:center;--th:420px}.tside{display:none}.tstack{width:100%;display:block}.tstack .tland{width:100%;height:auto;margin-bottom:16px}.tries .phone{height:var(--th)}
+  .ihead,.made,.pair,.three,.two,.four,.end,.split,.split.rev,.split.pills,.final,.tiles{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr 1fr}
+  .istage{container-type:normal;flex-direction:column;align-items:center;padding:28px 16px;gap:28px;flex:none;max-height:none}
+  .istage figcaption{white-space:normal;text-align:center}
+  .ipic img{height:auto;width:min(100%,300px)}
+  .laptop{width:86%}
+  .iphone .phone{--h:420px}
+  .trio,.figrow{flex-direction:column}
+  .trio figure{flex:none !important;width:100%}
+  .figrow>*{flex:none !important;width:100% !important;max-width:none !important}
+  .made{justify-items:center}.made>div{width:100%}
+  .made .phone{--h:520px}
+  .made .phone.short{--h:456px}
+  .chips{display:flex;flex-wrap:wrap}
+  #tabLine{min-height:0}
+  #runway{display:none}
+  .slist{display:block;padding:56px 0;width:var(--col);margin:0 auto}
+  .sitem{margin-top:44px}
+  .sitem .k{font:600 13px var(--num);color:var(--blue)}
+  .sitem h3{margin:4px 0 12px}
+  .sitem .sc{width:100%;max-width:340px;margin:0 auto}
+  .sitem .say{margin:8px 0 18px;display:inline-block}
+  .sitem .say::after{display:none}
+  .sitem .nr{font-weight:700;color:var(--ink);margin:10px 0}
+  .sitem .th{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+  .sitem .th .tp{width:42%;aspect-ratio:804/1748;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+  .sitem .th .tp img{width:100%}
+  .sitem .th .tl{width:100%;border-radius:14px;overflow:hidden}
+  .sitem .cp{font-size:16px;margin-top:10px}
+  .pair .arrow,.shots .arrow{transform:rotate(90deg);justify-self:center}
+  .shots{flex-direction:column}
+  .shot.p{--h:440px}
+  .shot.l{width:min(100%,340px)}
+  .annL{padding-left:0}.annLR{padding:0}
+  .lab{display:none}
+  .lablist{display:block}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring{animation:none;opacity:.9}#viewer{transition:none}}
+</style>
+
+<button id="notesBtn" type="button" aria-pressed="false" aria-label="Speaker notes" title="Speaker notes (N)"><i></i><span>Notes</span></button>
+
+<!-- 1 first page -->
+<section id="intro"><div class="wrap intro">
+  <div class="ihead">
+    <div>
+      <div class="eyebrow">Physio AI · Case study</div>
+      <h1>The Recovery Beyond Clinic Sessions</h1>
+    </div>
+    <div>
+      <p class="ctx">Physio AI helps stroke survivors keep doing physiotherapy at home. The phone counts and checks every lift.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Solo</dd></div>
+        <div><dt>Where</dt><dd>NID · Design Project 2</dd></div>
+        <div><dt>Time</dt><dd>8 weeks, May 2026<br>Interface redone Oct–Nov 2026</dd></div>
+        <div class="to-confirm"><dt>Tools</dt><dd>Figma</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="istage">
+    <figure class="ipic"><img src="img/scene3.jpg" alt="She sits on a chair and lifts her leg. Her husband holds her ankle."><figcaption>At home: they exercise together</figcaption></figure>
+    <figure class="ilap"><div class="laptop"><div class="lid"><div class="dcrop"><img src="img/dash-home.jpg" alt="The physiotherapist's dashboard"></div></div><div class="base"></div></div><figcaption>At the clinic: the physio’s dashboard</figcaption></figure>
+    <figure class="iphone"><div class="phone tall" data-home></div><figcaption>On her phone: today’s exercise</figcaption></figure>
+  </div>
+  <div class="note" style="margin-top:0"><b>Say</b>This is Physio AI. It helps people keep doing physiotherapy at home after a stroke. I did it alone, in 8 weeks. I redid the interface this autumn.</div>
+</div></section>
+
+<!-- 2 -->
+<section class="sec" id="context"><div class="wrap">
+  <div class="eyebrow">Context</div>
+  <h2>She stopped going to physiotherapy</h2>
+  <div class="trio block">
+    <figure style="flex:1.46 1 0"><div class="im" style="aspect-ratio:1.46"><img src="img/cover.jpg" alt="A physiotherapist lifts a patient's arm in a clinic" style="transform:scale(1.09);transform-origin:38% 30%"></div><figcaption class="cap">Physiotherapy happens at the clinic.</figcaption></figure>
+    <figure style="flex:.75 1 0" data-block><div class="im" style="aspect-ratio:.75"><img src="img/lady.jpg" alt="The lady next door, at home" data-opt></div><figcaption class="cap">The lady next door, recovering from a stroke.</figcaption></figure>
+    <figure style="flex:1.5 1 0" data-block><div class="im" style="aspect-ratio:1.5"><img src="img/stroke.jpg" alt="Illustration of a clot blocking blood flow in the brain" data-opt></div><figcaption class="cap">A stroke: a clot cuts off blood to part of the brain.</figcaption></figure>
+  </div>
+  <div class="block">
+    <blockquote class="quote">“I don’t like needing help for things I used to do.”</blockquote>
+    <cite>The lady next door</cite>
+  </div>
+  <div class="block2"><img class="sh" src="img/fig/journey.jpg" alt="Patient's journey: stroke, hospital, rehab, clinic visits, then home sessions, where dropout risk peaks"></div>
+  <div class="block2">
+    <h3>Why patients drop out</h3>
+    <img class="sh block" src="img/fig/reasons.jpg" alt="Cost, too few physios, travel, caregiver, slow progress" style="margin-top:clamp(16px,1.6vw,28px)">
+  </div>
+  <div class="block2"><img class="sh" src="img/fig/brain.jpg" alt="Brain can heal, but it needs a massive dose of repetition. 300 to 600 reps work better; a clinic session gives 30 to 50. 14% got physio after discharge."></div>
+  <div class="note"><b>Say</b>It started with my neighbour. She stopped going to physiotherapy.<br>Five things push patients out: cost, too few physios, travel, no helper, slow progress.<br>The brain heals with repetition, and the clinic cannot give enough. So the work must happen at home.</div>
+</div></section>
+
+<!-- 3 -->
+<section class="sec tight" id="research"><div class="wrap">
+  <div class="eyebrow">Research</div>
+  <h2>Who I spoke to</h2>
+  <div class="research block">
+    <div class="people" data-block><img src="img/fig/people.jpg" alt="Twelve photos of the people I spoke to: patients, caregivers, physiotherapists and clinic staff" data-opt style="width:100%"></div>
+    <div>
+      <div class="tiles">
+        <div class="tile"><div class="n">6</div><div class="d">patients</div></div>
+        <div class="tile"><div class="n">9</div><div class="d">caregivers</div></div>
+        <div class="tile q"><div class="qq">“I can only see them during sessions.”</div><div class="d">A physiotherapist</div></div>
+      </div>
+      <p class="cap">Also: physiotherapists, clinic staff, a neurologist.</p>
+    </div>
+  </div>
+  <div class="note"><b>Say</b>I spoke to 6 patients, 9 caregivers, and the clinic side.<br>Few people get physio after discharge. The dose is too small.<br>And the physio cannot see what happens at home.</div>
+</div></section>
+
+<!-- 5 -->
+<section class="sec tight" id="ecosystem"><div class="wrap">
+  <div class="eyebrow">The ecosystem</div>
+  <h2>Not built in silos</h2>
+  <img class="sh block" src="img/fig/ecosystem.jpg" alt="At home: patient and caregiver, on the phone. At the clinic: the physio, on a desktop. One shared record. The exercise plan goes home; progress and pain come back. Why mobile: families own one, and its camera can watch. Why desktop: physios work at a desk, with many patients.">
+  <div class="note"><b>Say</b>There are two sides, and one shared record.<br>The plan goes from the clinic to the home. Progress and pain come back.<br>Phone at home, desktop at the clinic.</div>
+</div></section>
+
+<!-- 4 -->
+<section class="sec" id="challenge"><div class="wrap">
+  <div class="eyebrow">The challenge</div>
+  <p class="big">A phone app is read at arm’s length. This one is read from <em>2&nbsp;metres away</em>, in the middle of an exercise, by someone recovering from a stroke.</p>
+  <div class="note"><b>Say</b>This is the design problem.<br>She is not holding the phone. It stands 2 metres away while she moves.<br>Every screen had to work from there.</div>
+</div></section>
+
+<!-- 10 -->
+<section class="sec tight" id="rules"><div class="wrap">
+  <div class="eyebrow">Design rules</div>
+  <h2>Six rules behind every Physio AI screen</h2>
+  <img class="sh block" src="img/fig/rules.jpg" alt="1 Readable from 2 to 3 m. 2 One action per screen. 3 Never punish. 4 Words, not numbers. 5 Talk, don't type. 6 Always know what's next. Shown around the Home and Calendar screens.">
+  <div class="note"><b>Say</b>I wrote six rules and checked every screen against them.<br>The big ones: readable from 2 to 3 metres, one action per screen, never punish.</div>
+</div></section>
+
+<!-- low fidelity -->
+<section class="sec tight" id="lofi"><div class="wrap">
+  <div class="eyebrow">Low fidelity</div>
+  <h2>Low fidelity</h2>
+  <div class="lofi2 block">
+    <div class="shots annL" id="pairHome">
+      <div class="col" data-wire>
+        <div class="shot p" id="wireHome"><div class="clip"><img src="img/wire-home.jpg" alt="Home, low fidelity" data-wireimg></div><div class="mg"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div></div>
+        <div class="cap2">Home</div><div class="mgnum">24 · 4 × 79.5 · gutter 12 · 24</div>
+      </div>
+    </div>
+    <div class="shots" id="pairEx" style="flex-direction:column;align-items:flex-start;gap:clamp(20px,2.2vw,40px)">
+      <div class="col annLR" data-wire>
+        <div class="shot l" id="wireEx"><img src="img/wire-exercise.jpg" alt="Exercise screen, low fidelity" data-wireimg><div class="cg"><i style="left:2.661%"></i><i style="left:14.662%"></i><i style="left:26.663%"></i><i style="left:38.664%"></i><i style="left:50.665%"></i><i style="left:62.666%"></i><i style="left:74.667%"></i><i style="left:86.669%"></i></div></div>
+        <div class="cap2">Exercise screen</div><div class="mgnum">24 · 8 × 96.25 · gutter 12 · 24</div>
+      </div>
+      <div class="col annLR" id="hiExCol">
+        <div class="shot l landclip" id="hiEx"><img src="img/exercise.jpg" alt="Exercise screen, final"><div class="mg"><i></i><i></i><i></i><i></i></div></div>
+        <div class="cap2">Final</div><div class="mgnum">Landscape: 24 pt safe area, all sides</div>
+      </div>
+    </div>
+  </div>
+  <ul class="gleg block" style="justify-content:center">
+    <li><i></i><b>Columns</b> 4 on Home, 8 on the exercise screen</li>
+    <li><i class="c"></i><b>Gutter</b> 12 pt</li>
+    <li><i class="c"></i><b>Margin</b> 24 pt</li>
+  </ul>
+  <ul class="lablist"><li>Home: week strip · exercise card · primary button · tab bar 56 pt</li><li>Exercise: exercise area + target · read zone · count 120 pt · pause 56 pt</li></ul>
+  <div class="note"><b>Say</b>Before any screen, I drew the zones with no text.<br>Home sits on four columns, with 12 point gutters and 24 point margins.<br>The exercise screen is landscape: eight columns, and a 24 point safe area on all sides.</div>
+</div></section>
+
+<!-- 6 -->
+<section class="sec tight" id="made"><div class="wrap">
+  <div class="made">
+    <div>
+      <div class="eyebrow">What I made</div>
+      <h2>Four tabs, one phone</h2>
+      <p id="tabLine"></p>
+      <p class="hint">Tap a name on the right. Scroll inside the phone and the tab bar comes in. Tap START to play one session.</p>
+    </div>
+    <div class="phone tall" id="tabPhone">
+      <div class="scr" id="tabScr">
+        <div class="view" id="tabView"><div class="sheet" id="tabSheet"><img id="tabImg" src="img/home.jpg" alt="Home"></div></div>
+        <div class="statbar" id="statBar" style="background-image:url(img/home.jpg)"></div>
+        <div class="tabbar" id="tabBar"></div>
+      </div>
+      <div class="island"></div>
+    </div>
+    <div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+  <div class="note"><b>Say</b>This is the patient app. Four tabs.<br>Home shows today’s exercise first. I can tap through the others.<br>Now I tap START and show one session.</div>
+</div></section>
+
+<!-- 7 -->
+<section id="session">
+  <div id="runway">
+    <div class="pin">
+      <header><h2>How one session plays</h2></header>
+      <nav class="rail" aria-label="Session steps"><div class="railin" id="rail"><i id="railFill"></i></div></nav>
+      <div class="left">
+        <div class="sayrow"><div class="say" id="say"><small id="sayWho"></small><span id="sayText"></span></div></div>
+        <div class="scenebox" id="scenebox"></div>
+        <div class="narr" id="narr"></div>
+      </div>
+      <div class="thread" aria-hidden="true"><i></i></div>
+      <div class="right">
+        <div id="parea"></div>
+        <div class="capbox"><div id="cap"></div><div id="count"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slist" id="slist"><h2>How one session plays</h2></div>
+  <div class="wrap"><div class="note" style="margin:0 0 40px"><b>Say</b>Scroll slowly. She says yes, and Home has one button.<br>Safety first, then he sets the chair and the phone. The phone turns sideways.<br>The app counts. She can say “Pause”. It ends with one kind line.</div></div>
+</section>
+
+<!-- 8 -->
+<section class="sec tight" id="tries"><div class="wrap">
+  <div class="eyebrow">Iterations</div>
+  <h2>Ways we tried to show the exercise</h2>
+  <div class="tries block" id="tryRow"></div>
+  <div class="final block2">
+    <div>
+      <div class="finalx">Final</div>
+      <h3>Landscape, full-bleed camera, read zone</h3>
+      <ul class="pts" style="margin-top:clamp(14px,1.4vw,24px)">
+        <li><b>She sees her whole body.</b></li>
+        <li><b>The count is big</b> enough for 2 metres.</li>
+      </ul>
+    </div>
+    <div class="landclip"><img src="img/exercise.jpg" alt="Final exercise screen: landscape camera view with a large count on the right"></div>
+  </div>
+  <div class="note"><b>Say</b>I tried four ways before this one.<br>Each failed for one clear reason: too small, too much to read while moving, still small, she cannot see herself.<br>The final is landscape, with a full-bleed camera and a read zone.</div>
+</div></section>
+
+<!-- 9 -->
+<section class="sec tight" id="dashboard"><div class="wrap">
+  <div class="eyebrow">The clinic side</div>
+  <h2>Dr Kavya’s dashboard</h2>
+  <div class="pair block" id="dashPair">
+    <figure data-wire><div class="dframe"><div class="wcrop"><img src="img/dash-wire.jpg" alt="Dashboard, low fidelity" data-wireimg></div></div><figcaption>Low fidelity</figcaption></figure>
+    <div class="arrow" data-wire>→</div>
+    <figure><div class="dframe"><div class="dcrop"><img src="img/dash-home.jpg" alt="Dashboard, final"></div></div><figcaption>Final</figcaption></figure>
+  </div>
+  <ul class="pts block">
+    <li><b>Sidebar navigation.</b></li>
+    <li><b>Four numbers on top.</b></li>
+    <li><b>“Needs attention”</b> above the fold.</li>
+  </ul>
+  <div class="block"><button class="linkbtn" id="openDash" type="button" aria-expanded="false" aria-controls="viewer">Open the dashboard</button></div>
+  <div id="viewer"><div>
+    <div class="vwrap">
+      <div class="dframe"><div class="dcrop" id="vcrop"><img id="vimg" src="img/dash-home.jpg" alt="Dashboard"></div></div>
+      <p class="hint">Click the sidebar to open a page.</p>
+    </div>
+  </div></div>
+  <div class="note"><b>Say</b>The physio works at a desk, so this is desktop.<br>Navigation on the side, four numbers on top.<br>Who needs attention is visible without scrolling.</div>
+</div></section>
+
+<!-- 11 -->
+<section class="sec tight" id="grid"><div class="wrap">
+  <div class="eyebrow">Layout</div>
+  <h2>Grid, margins and spacing</h2>
+  <div class="figrow block">
+    <img class="sh" src="img/fig/grid.jpg" alt="Grid: 24 pt edges, one 354 pt column. Rows of three split it evenly.">
+    <img class="sh" src="img/fig/spacing.jpg" alt="Spacing that repeats: 16 under a heading, 40 between sections.">
+  </div>
+  <ul class="pts block">
+    <li><b>24 pt, not 16–20:</b> unsteady hands touch the edges.</li>
+    <li><b>8 pt spacing scale.</b></li>
+  </ul>
+  <div class="note"><b>Say</b>I drew the layout first, with no text.<br>The margin is 24 points, wider than usual, because unsteady hands touch the edges.<br>One column, and an 8 point spacing scale.</div>
+</div></section>
+
+<!-- 12 -->
+<section class="sec" id="type"><div class="wrap">
+  <div class="split">
+    <div>
+      <div class="eyebrow">Design system</div>
+      <h2>Type and colour</h2>
+    </div>
+    <img class="sh" src="img/fig/type.jpg" alt="Type: one font, sized by job. Montserrat only. Titles 28 to 34, reading text 16 to 20. Nothing below 16.">
+  </div>
+  <img class="sh block" src="img/fig/colour.jpg" alt="Colour: one blue, ten shades. Light shades for backgrounds, 500 for the brand, darker shades for buttons and pressed. Pressed is 800.">
+  <ul class="pts" style="margin-top:clamp(14px,1.4vw,24px)"><li><b>Pressed is two steps darker</b> (600 → 800), not the usual one, so older eyes can see the press.</li></ul>
+  <div class="note"><b>Say</b>One font, Montserrat, and nothing below 16.<br>One blue in ten shades. Buttons use the 600 shade because white text passes contrast on it.<br>Pressed is two steps darker, not one, so older eyes can see it.</div>
+</div></section>
+
+<!-- 13 -->
+<section class="sec tight" id="touch"><div class="wrap">
+  <div class="split pills" id="pillsRow">
+    <div>
+      <div class="eyebrow">Touch targets and buttons</div>
+      <h2>Why the icons and buttons are big</h2>
+      <ul class="pts block">
+        <li><b>Apple’s minimum is 44 pt.</b> Physio AI goes bigger: 56, 60, 80.</li>
+        <li><b>Filled icons,</b> always labelled.</li>
+      </ul>
+    </div>
+    <img class="sh" src="img/fig/pills.jpg" alt="Pills: one recipe, four sizes. 60, 56, 44 and 34 pt.">
+  </div>
+  <img class="sh block" src="img/fig/touch.jpg" alt="Touch: room for unsteady fingers. Tabs are 56 pt, the Call button is 80 pt.">
+  <div class="note"><b>Say</b>Apple’s minimum touch target is 44 points. I went bigger: 56, 60, 80.<br>Her fingers are unsteady, so targets are big and sit apart.</div>
+</div></section>
+
+<!-- 14 -->
+<section class="sec" id="ux"><div class="wrap">
+  <div class="eyebrow">Five laws I used</div>
+  <h2>UX principles</h2>
+  <img class="sh block" src="img/fig/fitts.jpg" alt="Fitts's law: big and close is quick. Start and Next are 60 pt, across the bottom, under her thumb.">
+  <ul class="pts" style="margin-top:clamp(14px,1.4vw,24px)"><li><b>Fitts’s law:</b> the bigger and closer a target is, the faster she can hit it.</li></ul>
+  <div class="split rev block2">
+    <img class="sh" src="img/fig/hick.jpg" alt="Hick's law: fewer choices, faster. One exercise at a time, and only two ways forward: Later or Start.">
+    <ul class="pts"><li><b>Hick’s law:</b> more choices mean a slower decision.</li></ul>
+  </div>
+  <div class="lawrow block2">
+    <img class="sh" src="img/fig/peak.jpg" alt="Peak-end rule: end on a high. The set closes with a big tick, then New best lift." style="flex:560 1 0">
+    <img class="sh" src="img/fig/vr.jpg" alt="Von Restorff effect: the odd one out gets seen. The way forward is solid blue; Stop and Need help are quieter glass." style="flex:960 1 0">
+  </div>
+  <img class="sh" src="img/fig/tesler.jpg" alt="Tesler's law: someone carries the hard part. The camera counts and checks her form, so she only has to move." style="margin-top:var(--gap)">
+  <div class="note"><b>Say</b>Fitts’s law: bigger and closer is faster to hit.<br>Hick’s law: fewer choices. One card, two ways forward.<br>Peak–end: the set ends on a high. Von Restorff: the one blue button stands out. Tesler: the camera carries the hard part, so she only has to move.</div>
+</div></section>
+
+<!-- 15 -->
+<section class="sec tight" id="learnt"><div class="wrap">
+  <div class="eyebrow">Reflection</div>
+  <h2>What I learnt</h2>
+  <div class="three block">
+    <div class="fcard pic"><div class="ph fit"><img src="img/scene2.jpg" alt="He stands the phone on a tripod, away from her" style="object-position:50% 50%"></div><div class="tx"><div class="n">01</div><h3>Design for the room, not the hand</h3></div></div>
+    <div class="fcard pic"><div class="ph"><img src="img/lift-foot.jpg" alt="Guide screen: Up to here, lift the foot" style="object-position:0% 50%"></div><div class="tx"><div class="n">02</div><h3>A word beats a number</h3></div></div>
+    <div class="fcard pic"><div class="ph"><img src="img/exercise.jpg" alt="Final exercise screen: the camera and one big count" style="object-position:50% 50%"></div><div class="tx"><div class="n">03</div><h3>Removing features made the main one clearer</h3></div></div>
+  </div>
+  <div class="note"><b>Say</b>Three things I take with me.<br>Design for the room, not the hand. A word beats a number.<br>I removed the controller, streaks and rewards, so the exercise stays clear.</div>
+</div></section>
+
+<!-- 16 -->
+<section class="sec tight" id="challenges"><div class="wrap">
+  <div class="eyebrow">Challenges</div>
+  <h2>Challenges</h2>
+  <h3 class="block">In the design</h3>
+  <div class="bento" style="margin-top:clamp(12px,1.2vw,20px)">
+    <div class="bcard s7"><div class="bph"><img src="img/hold-position.jpg" alt="Guide screen: hold at the marked position" style="object-position:50% 50%"></div><div class="tx"><div class="n">01</div><h3>A system that tells her what is happening, and keeps her going</h3></div></div>
+    <div class="bcard s5 to-confirm"><div class="bph fit"><img src="img/scene4.jpg" alt="She exercises with the phone on a stand in front" style="object-position:50% 50%"></div><div class="tx"><div class="n">02</div><h3>Reading from 2 metres</h3></div></div>
+    <div class="bcard s5 to-confirm"><div class="bph fit"><img src="img/scene3.jpg" alt="He holds her ankle while she lifts her leg" style="object-position:50% 50%"></div><div class="tx"><div class="n">03</div><h3>One phone shared by patient and helper</h3></div></div>
+    <div class="bcard s7 to-confirm"><div class="bph"><img src="img/leg-05.jpg" alt="Camera view with a ring and a path for the foot" style="object-position:50% 50%"></div><div class="tx"><div class="n">04</div><h3>Showing a movement without numbers</h3></div></div>
+  </div>
+  <h3 class="block">In the project</h3>
+  <div class="bento" style="margin-top:clamp(12px,1.2vw,20px)">
+    <div class="bcard s8"><div class="bph pad"><img src="img/fig/people-2rows.jpg" alt="Photos of the people I spoke to"></div><div class="tx"><div class="n">05</div><h3>Talking to every stakeholder</h3><p>Patients, caregivers, physiotherapists.</p></div></div>
+    <div class="bcard s4"><div class="bph fit pad"><img src="img/calendar.jpg" alt="Calendar screen: only today's exercises and calls"></div><div class="tx"><div class="n">06</div><h3>Deciding what to leave out</h3></div></div>
+  </div>
+  <div class="note"><b>Say</b>The hardest design part: a system that tells her what is happening and keeps her going.<br>In the project: talking to every stakeholder, and deciding what to leave out. The calendar shows only today.<br>(Cards 02 to 04 are Claude’s wording. Confirm or change them.)</div>
+</div></section>
+
+<!-- 17 -->
+<section class="sec tight" id="next"><div class="wrap">
+  <div class="eyebrow">Future scope</div>
+  <h2>Where it can go</h2>
+  <div class="four block">
+    <div class="fcard law"><div class="n">01</div><h3>For everyone</h3><p>Not only stroke, and not only exercises.</p></div>
+    <div class="fcard law"><div class="n">02</div><h3>A platform for doctors</h3><p>Different doctors use it for their own patients.</p></div>
+    <div class="fcard law"><div class="n">03</div><h3>Book a doctor</h3><p>Book a physiotherapist from the app.</p></div>
+    <div class="fcard law"><div class="n">04</div><h3>Community</h3><p>Meet patients on a similar recovery journey.</p></div>
+  </div>
+  <div class="note"><b>Say</b>Next, it opens up: for everyone, not only stroke exercises.<br>It becomes a platform where different doctors work with their own patients.<br>You can book a doctor from it, and meet people on the same recovery journey.</div>
+</div></section>
+
+<section class="thanks">
+  <h2>Thank you</h2>
+  <p>Saloni Sachan · saloni.s@nid.edu</p>
+</section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var qs = new URLSearchParams(location.search);
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function smooth(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function pos(e, h) { e.style.left = h[0] + "%"; e.style.top = h[1] + "%"; e.style.width = (h[2] - h[0]) + "%"; e.style.height = (h[3] - h[1]) + "%"; }
+
+  /* ---------- notes ---------- */
+  var nb = $("notesBtn");
+  function setNotes(on) { document.body.classList.toggle("notes", on); nb.setAttribute("aria-pressed", on); window.dispatchEvent(new Event("resize")); }
+  nb.addEventListener("click", function () { setNotes(!document.body.classList.contains("notes")); });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "n" || e.key === "N") && !e.metaKey && !e.ctrlKey && !e.altKey) setNotes(!document.body.classList.contains("notes"));
+  });
+
+  /* ---------- Figma sheets (2x exports): never wider than UP x half their pixels ---------- */
+  var UP = 1;
+  function sheetSize(img) {
+    if (!img.naturalWidth) return;
+    var half = img.naturalWidth / 2;
+    img.style.maxWidth = Math.round(half * UP) + "px";
+    if (img.parentNode.classList.contains("figrow")) img.style.flex = (img.naturalWidth / img.naturalHeight) + " 1 0";
+    
+    figrows();
+  }
+  document.querySelectorAll("img.sh").forEach(function (img) {
+    img.addEventListener("load", function () { sheetSize(img); });
+    img.addEventListener("error", function () { img.classList.add("missing"); });
+    sheetSize(img);
+  });
+  function figrows() {
+    document.querySelectorAll(".figrow").forEach(function (r) {
+      var sum = 0, n = 0; r.querySelectorAll(".sh").forEach(function (b) { sum += parseFloat(b.style.maxWidth) || 0; n++; });
+      if (sum) r.style.maxWidth = (sum + (n - 1) * parseFloat(getComputedStyle(r).columnGap || 0)) + "px";
+    });
+  }
+
+  /* ---------- Home phone (tall 402 × 1010, status bar and tab bar pinned) ---------- */
+  document.querySelectorAll("[data-home]").forEach(function (p) {
+    p.innerHTML = '<div class="scr"><img src="img/home.jpg" alt="Home screen: today\'s exercise with a START button" style="width:100%;max-width:none"><div class="statbar" style="background-image:url(img/home.jpg)"></div></div><div class="island"></div>';
+  });
+  /* ---------- missing images hide their block ---------- */
+  function gone(img) { var b = img.closest("[data-block]"); if (b) b.classList.add("missing"); }
+  document.querySelectorAll("img[data-opt]").forEach(function (img) {
+    img.addEventListener("error", function () { gone(img); });
+    if (img.complete && !img.naturalWidth) gone(img);
+  });
+  function wireGone(img) {
+    var pair = img.closest(".pair, .shots");
+    pair.querySelectorAll("[data-wire]").forEach(function (n) { n.classList.add("missing"); });
+    if (pair.id === "dashPair") pair.classList.add("single");
+    if (pair.id === "pairHome") labelsHome($("hiHome"));
+    if (pair.id === "pairEx") { $("hiExCol").classList.add("annLR"); labelsEx($("hiEx")); }
+  }
+  document.querySelectorAll("img[data-wireimg]").forEach(function (img) {
+    img.addEventListener("error", function () { wireGone(img); });
+    if (img.complete && !img.naturalWidth) wireGone(img);
+  });
+
+  /* ---------- section 6: interactive phone ---------- */
+  var TABS = [
+    { id: "home", name: "Home", img: "home.jpg", line: "today’s exercise first." },
+    { id: "calendar", name: "Calendar", img: "calendar.jpg", line: "exercises and calls, in time order." },
+    { id: "moments", name: "Moments", img: "moments.jpg", line: "her best lifts, with notes from Dr Kavya and family." },
+    { id: "settings", name: "Settings", img: "settings.jpg", fixed: true, line: "text size, language, read aloud, reminders, her people." },
+    { id: "contact", name: "Contact Dr Kavya", img: "contact.jpg", line: "call, voice message, or book a visit.", sheet: true }
+  ];
+  var tabImg = $("tabImg"), tabView = $("tabView"), tabSheet = $("tabSheet"), tabBar = $("tabBar"), chips = $("chips");
+  TABS.forEach(function (t) { var pre = new Image(); pre.src = "img/" + t.img; });
+  function showTab(id) {
+    var t = TABS.filter(function (x) { return x.id === id; })[0]; if (!t) return;
+    tabImg.src = "img/" + t.img; tabImg.alt = t.name;
+    // the Contact sheet is drawn at 402 × 874: same phone width, shorter body, so no blank band under it
+    $("tabPhone").classList.toggle("tall", !t.sheet); $("tabPhone").classList.toggle("short", !!t.sheet);
+    tabView.scrollTop = 0; curTab = t; tabView.classList.toggle("fixed", !!t.fixed); tabFit();
+    tabBar.style.display = t.sheet ? "none" : "";
+    tabBar.style.backgroundImage = "url(img/" + t.img + ")"; $("statBar").style.backgroundImage = "url(img/" + t.img + ")";
+    homeHots.forEach(function (h) { h.style.display = id === "home" ? "" : "none"; });
+    closeHot.style.display = t.sheet ? "" : "none";
+    chips.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.id === id); });
+    $("tabLine").innerHTML = "<b>" + t.name + ":</b> " + t.line;
+  }
+  // Home at rest has no tab bar (the Moments row peeks instead); it comes in on scroll. A screen shorter than the phone loses its own drawn tab bar.
+  var curTab = null;
+  function tabFit() {
+    if (!curTab) return;
+    tabBar.classList.toggle("away", curTab.id === "home" && tabView.scrollTop < 6);
+    var short = !curTab.sheet && tabImg.naturalWidth && tabImg.offsetHeight <= tabView.clientHeight + 1;
+    tabSheet.style.height = short ? (tabImg.offsetHeight - tabBar.offsetHeight) + "px" : "";
+    tabSheet.style.overflow = short ? "hidden" : "";
+    if (curTab.fixed) tabView.scrollTop = tabView.scrollHeight; // drawn taller than the phone: show it from the bottom, no scroll
+  }
+  tabView.addEventListener("scroll", tabFit, { passive: true });
+  tabImg.addEventListener("load", tabFit);
+  window.addEventListener("resize", tabFit);
+  TABS.forEach(function (t, i) {
+    var c = el("button", "chip", t.name); c.type = "button"; c.dataset.id = t.id;
+    c.addEventListener("click", function () { showTab(t.id); });
+    chips.appendChild(c);
+    if (i < 4) {
+      var h = el("button", "hot"); h.type = "button"; h.setAttribute("aria-label", t.name + " tab"); h.style.left = (i * 25) + "%";
+      h.addEventListener("click", function () { showTab(t.id); });
+      tabBar.appendChild(h);
+    }
+  });
+  var homeHots = [];
+  function sheetHot(box, label, fn, ring) {
+    var b = el("button", "hot"); b.type = "button"; b.setAttribute("aria-label", label); pos(b, box);
+    b.addEventListener("click", fn); tabSheet.appendChild(b); homeHots.push(b);
+    if (ring) { var r = el("div", "ring"); pos(r, box); r.style.borderRadius = "99px"; tabSheet.appendChild(r); homeHots.push(r); }
+    return b;
+  }
+  sheetHot([13.5, 38.45, 73.0, 40.4], "Start today’s exercise", function () { $("session").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }, true);
+  sheetHot([5.2, 88.36, 93.3, 91.32], "Contact Dr Kavya", function () { showTab("contact"); });
+  var closeHot = el("button", "hot"); closeHot.type = "button"; closeHot.setAttribute("aria-label", "Close, back to Home");
+  pos(closeHot, [0, 0, 100, 26]); closeHot.addEventListener("click", function () { showTab("home"); }); tabSheet.appendChild(closeHot);
+  showTab(qs.get("tab") || "home");
+
+  /* ---------- section 8: tries ---------- */
+  // strip = colour that covers the grey band baked into the top of the picture; island = draw one (pictures 1 and 2 have theirs under the band, 4 has none)
+  var TRY = [
+    { land: 1, name: "Caption on the camera", why: "Too small at 2 m", html: '<img src="img/cam.jpg" alt="Try 1: landscape camera, a caption on top and 3/10 underneath"><div class="shade"></div><div class="tpill">Up to Priya’s palm</div><div class="tcount">3<small>/10</small></div>' },
+    { land: 1, name: "Arrows on the leg", why: "Too much to read while moving", html: '<img src="img/cam.jpg" alt="Try 2: landscape camera with a line along her leg and arrows showing the lift"><div class="shade"></div>' +
+      '<svg viewBox="0 0 1500 725" preserveAspectRatio="none" aria-hidden="true"><polyline points="1050,536 750,508 506,611" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1050" cy="536" r="13" fill="#fff"/><circle cx="750" cy="508" r="13" fill="#fff"/><circle cx="506" cy="611" r="19" fill="#F5B841" stroke="#fff" stroke-width="6"/>' +
+      '<g fill="none" stroke="#F5B841" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><polyline points="472,548 506,514 540,548"/><polyline points="472,484 506,450 540,484" opacity=".75"/><polyline points="472,420 506,386 540,420" opacity=".45"/></g></svg>' +
+      '<div class="tpause"><i></i><i></i></div><div class="talmost">Almost there</div><div class="tsmall">3<small> /10</small></div>' },
+    { img: "try-2.jpg", name: "Split screen", why: "The count is still small", strip: "#F7F5F6", island: 1 },
+    { img: "try-3.jpg", name: "Count first", why: "She cannot see herself well", island: 0 }
+  ];
+  var row = $("tryRow"), tside = el("div", "tside"), tstack = el("div", "tstack"), pc = 2;
+  row.appendChild(tside); row.appendChild(tstack);
+  TRY.forEach(function (t, i) {
+    var lab = "Try " + (i + 1);
+    if (t.land) {
+      var sd = el("div"); sd.appendChild(el("div", "tx1", lab)); sd.appendChild(el("h3", "", t.name)); sd.appendChild(el("p", "", t.why)); tside.appendChild(sd);
+      var tl = el("div", "tland"), inn = el("div", "in"); inn.innerHTML = t.html; tl.appendChild(inn); tstack.appendChild(tl);
+    } else {
+      pc++;
+      var top = el("div", "tx1 top", lab); top.style.gridColumn = pc; row.appendChild(top);
+      var ph = el("div", "phone flat"), scr = el("div", "scr"), im = el("img"); im.src = "img/" + t.img; im.alt = lab + ": " + t.name; ph.style.gridColumn = pc;
+      scr.appendChild(im);
+      if (t.strip) { var st = el("div", "strip"); st.style.background = t.strip; scr.appendChild(st); }
+      if (t.island) scr.appendChild(el("div", "tisland"));
+      ph.appendChild(scr); row.appendChild(ph);
+      var cp = el("div", "tcap"); cp.style.gridColumn = pc; cp.appendChild(el("h3", "", t.name)); cp.appendChild(el("p", "", t.why)); row.appendChild(cp);
+    }
+  });
+
+  /* ---------- section 9: dashboard viewer (hotspots on the picture's own sidebar) ---------- */
+  var DASH = [["Dashboard", "dash-home.jpg"], ["Patients", "dash-patients.jpg"], ["Exercise builder", "dash-builder.jpg"], ["Calendar", "dash-calendar.jpg"], ["Messages", "dash-messages.jpg"]];
+  var vimg = $("vimg"), vcrop = $("vcrop"), vhots = [];
+  DASH.forEach(function (dd, i) {
+    var b = el("button", "vhot"); b.type = "button"; b.setAttribute("aria-label", "Open " + dd[0]); b.style.top = (13.3 + i * 5.2) + "%";
+    b.addEventListener("click", function () { vimg.src = "img/" + dd[1]; vimg.alt = dd[0]; });
+    var probe = new Image(); probe.onerror = function () { b.classList.add("missing"); }; probe.src = "img/" + dd[1];
+    vcrop.appendChild(b); vhots.push(b);
+  });
+  var openBtn = $("openDash"), viewer = $("viewer");
+  function setViewer(on) { viewer.classList.toggle("open", on); openBtn.setAttribute("aria-expanded", on); }
+  openBtn.addEventListener("click", function () { setViewer(!viewer.classList.contains("open")); });
+  if (qs.get("open")) { viewer.style.transition = "none"; setViewer(true); if (qs.get("open") > 1) vhots[qs.get("open") - 1].click(); }
+
+  /* ---------- section 11: labels + margins ---------- */
+  function addLabs(host, list) {
+    host.querySelectorAll(".lab").forEach(function (n) { n.remove(); });
+    list.forEach(function (l) {
+      var a = el("div", "lab" + (l[4] ? " rt" : ""));
+      var t = el("div"); t.textContent = l[0]; if (l[1]) t.appendChild(el("small", "", l[1]));
+      a.appendChild(t); a.appendChild(el("i"));
+      a.style.top = l[2] + "%";
+      var inPx = host.offsetWidth * l[3] / 100;
+      a.style.setProperty("--in", inPx + "px"); a.style.setProperty("--w", (28 + inPx) + "px");
+      host.appendChild(a);
+    });
+  }
+  var LAB_HOME = [["Week strip", "", 20.8, 8], ["Exercise card", "", 54, 16], ["Primary button", "", 79.6, 19], ["Tab bar", "56 pt", 92.3, 6]];
+  var LAB_EX = [["Exercise area + target", "", 50, 30], ["Pause", "56 pt", 82, 6], ["Read zone", "", 30, 12, 1], ["Count", "120 pt", 63, 12, 1]];
+  var labHost = { home: $("wireHome"), ex: $("wireEx") };
+  function labelsHome(h) { labHost.home = h; addLabs(h, LAB_HOME); }
+  function labelsEx(h) { labHost.ex = h; addLabs(h, LAB_EX); }
+  function relabel() { addLabs(labHost.home, LAB_HOME); addLabs(labHost.ex, LAB_EX); }
+  /* ---------- section 7: the session scene ---------- */
+  var BEATS = [
+    { name: "Home", scene: "scene1.jpg" },
+    { name: "Exercise card", scene: "scene1.jpg" },
+    { name: "Safety", scene: "scene1.jpg" },
+    { name: "Chair", scene: "scene-chair.jpg", narr: "He puts the chair in place." },
+    { name: "Phone on the stand", scene: "scene2.jpg", narr: "He stands the phone 3 steps away, sideways." },
+    { name: "Get in position", scene: "scene3.jpg", narr: "She sits. He holds her knee and ankle." },
+    { name: "Exercise", scene: "scene4.jpg" },
+    { name: "Well done", scene: "scene5.jpg" }
+  ];
+  // kind p = portrait phone (CSS body), l = landscape (the image carries its own frame). hold = screens of scroll. ring = tap ring in % of the image.
+  var STEPS = [
+    { img: "home.jpg", kind: "p", tall: true, beat: 0, hold: .55, who: "she", say: "“Yes, let’s do today’s exercise.”", cap: "Home shows one exercise. One primary button.", ring: [13.5, 38.45, 73.0, 40.4], tapAt: .15 },
+    { img: "exercise-card.jpg", kind: "p", beat: 1, hold: .9, pan: [.3, .7], who: "app", say: "“Today: Knee Flexing, 3 minutes.”", cap: "Today’s exercise. Progress: 3 of 5 done.", ring: [36.7, 90.3, 94, 95.8], tapAt: .74 },
+    { img: "pause-tip.jpg", kind: "p", beat: 2, hold: .4, cap: "Safety before the exercise." },
+    { img: "instructions.jpg", kind: "p", beat: 2, hold: .4, cap: "Safety before the exercise." },
+    { img: "setup-phone.jpg", kind: "p", beat: 3, hold: .55, cap: "Set up the phone: turn it sideways." },
+    { img: "push-chair.jpg", kind: "l", beat: 4, hold: .4, who: "app", say: "“Push the chair back a little.”", cap: "The camera checks the chair." },
+    { img: "chair-in-place.jpg", kind: "l", beat: 4, hold: .4, cap: "Chair is in place." },
+    { img: "hold-position.jpg", kind: "l", beat: 5, hold: .4, cap: "Hold at the marked position." },
+    { img: "lift-foot.jpg", kind: "l", beat: 5, hold: .4, cap: "Lift the foot, up to the ring." },
+    { img: "", kind: "l", beat: 6, count: 3, slot: .42, who: "app", say: "“One… two… three. Hold.”", cap: "Full-bleed camera. The count sits in the read zone." },
+    { img: "rest.jpg", kind: "l", beat: 6, hold: .4, cap: "Rest." },
+    { img: "pause.jpg", kind: "l", beat: 6, hold: .45, who: "she", say: "“Pause.”", cap: "Paused. Resume, stop, or ask for help." },
+    { img: "help.jpg", kind: "l", beat: 6, hold: .45, cap: "Need help: hold to speak, or call Dr Kavya." },
+    { img: "summary.jpg", kind: "l", beat: 7, hold: .5, who: "app", say: "“Well done, Sunita ji. Higher than Monday.”", cap: "How today went." },
+    { img: "after-card.jpg", kind: "p", beat: 7, hold: .9, pan: [.3, .7], cap: "Back on the exercise card: new best lift.",
+      labels: [["home", 19.84, 94.15, "Home"], ["next", 65.3, 94.15, "Next"]] }
+  ];
+  var LEG = 11, TRANS = .24, HOLD = .76, N = STEPS.length;
+  var runway = $("runway"), parea = $("parea"), scenebox = $("scenebox"), rail = $("rail");
+  var WHO = { app: "Physio AI says", she: "She says" };
+
+  // scenes (one layer per different picture)
+  var sceneEls = {}, sceneKeys = [];
+  BEATS.forEach(function (b) {
+    if (sceneEls[b.scene]) return;
+    var n = el("img"); n.src = "img/" + b.scene; n.alt = "Scene: " + b.name;
+    scenebox.appendChild(n); sceneEls[b.scene] = n; sceneKeys.push(b.scene);
+  });
+
+  // rail
+  BEATS.forEach(function (b, i) {
+    var r = el("button", "railbtn"); r.type = "button"; r.appendChild(el("span", "", String(i + 1))); r.appendChild(el("b", "", b.name));
+    r.querySelector("b").style.fontWeight = "inherit";
+    r.addEventListener("click", function () { goBeat(i); });
+    rail.appendChild(r); b.btn = r;
+  });
+
+  // phone cards
+  STEPS.forEach(function (s, i) {
+    s.i = i;
+    var c;
+    if (s.kind === "p") {
+      c = el("div", "pcard phone" + (s.tall ? " tall" : ""));
+      var scr = el("div", "scr"), sh = el("div", "sheet"), im = el("img");
+      im.src = "img/" + s.img; im.alt = s.cap; im.draggable = false; im.addEventListener("load", measure);
+      sh.appendChild(im);
+      if (s.labels) s.labels.forEach(function (l) {
+        var e = el("div", "lbl " + l[0], l[3]); e.style.left = l[1] + "%"; e.style.top = l[2] + "%";
+        if (l[0] === "next") { var ar = el("img"); ar.src = "img/arrow.png"; ar.alt = ""; e.appendChild(ar); }
+        sh.appendChild(e);
+      });
+      if (s.ring) { var r = el("div", "ring"); pos(r, s.ring); r.style.borderRadius = "99px"; sh.appendChild(r); }
+      scr.appendChild(sh); var sb = el("div", "statbar"); sb.style.backgroundImage = "url(img/" + s.img + ")"; scr.appendChild(sb);
+      c.appendChild(scr); c.appendChild(el("div", "island"));
+      s.sheet = sh; s.scr = scr;
+    } else {
+      c = el("div", "pcard land");
+      if (s.count) {
+        s.frames = [];
+        for (var k = 0; k < LEG; k++) {
+          var f = el("img"); f.alt = k === 0 ? "Camera view: she lifts her foot" : ""; f.draggable = false; f.src = "img/leg-" + (k < 10 ? "0" : "") + k + ".jpg";
+          f.style.opacity = k === 0 ? 1 : 0; c.appendChild(f); s.frames.push(f);
+        }
+        s.numEl = el("div", "repnum", "1"); c.appendChild(s.numEl);
+      } else {
+        var im2 = el("img"); im2.src = "img/" + s.img; im2.alt = s.cap; im2.draggable = false; c.appendChild(im2);
+      }
+    }
+    parea.appendChild(c); s.el = c;
+  });
+
+  var G = { hp: 500, wl: 520, hl: 251 }, vh = 0, totalPx = 0, AR_L = 1804 / 872;
+  function fit() {
+    var W = parea.clientWidth, H = parea.clientHeight;
+    var hp = Math.max(200, Math.min(.64 * window.innerHeight, H - 8));
+    var wl = Math.max(200, Math.min(W - 8, 600, (H - 8) * AR_L)), hl = wl / AR_L;
+    G = { hp: hp, wl: wl, hl: hl };
+    STEPS.forEach(function (s) {
+      if (s.kind === "p") { var wp = hp * (s.tall ? .415 : .4735); s.el.style.setProperty("--h", hp + "px"); s.el.style.marginLeft = (-wp / 2) + "px"; s.el.style.marginTop = (-hp / 2) + "px"; }
+      else { s.el.style.width = wl + "px"; s.el.style.height = hl + "px"; s.el.style.marginLeft = (-wl / 2) + "px"; s.el.style.marginTop = (-hl / 2) + "px"; }
+    });
+    measure();
+  }
+  function measure() { STEPS.forEach(function (s) { if (s.sheet && !s.tall) s.over = Math.max(0, s.sheet.offsetHeight - s.scr.clientHeight); }); }
+  function layout() {
+    vh = window.innerHeight;
+    var y = 0;
+    STEPS.forEach(function (s, i) {
+      var hold = (s.count ? s.count * s.slot : s.hold) * HOLD;
+      s.holdPx = hold * vh; s.slotPx = (s.slot || 0) * HOLD * vh; s.start = y;
+      y += s.holdPx + (i < N - 1 ? TRANS * vh : 0);
+    });
+    totalPx = y;
+    runway.style.height = (y + vh) + "px";
+  }
+
+  // No ghosting: the leaving screen is fully gone (d = .45) before the arriving one starts (d = -.45).
+  function place(s, d) {
+    var e = s.el;
+    if (Math.abs(d) >= .46) { e.style.visibility = "hidden"; e.style.opacity = 0; return; }
+    e.style.visibility = "visible";
+    var rot = 0, sc = 1, op = 1, dx = 0;
+    var nx = STEPS[s.i + 1], pv = STEPS[s.i - 1];
+    var own = s.kind === "p" ? G.hp : G.wl, other = s.kind === "p" ? G.wl : G.hp; // long sides
+    if (reduce) { op = 1; }
+    else if (d >= 0) { // leaving
+      var t = smooth(d / .45); op = 1 - t;
+      if (nx && nx.kind !== s.kind) { rot = (s.kind === "p" ? -1 : 1) * t * 45; sc = lerp(1, (1 + other / own) / 2, t); }
+      else { dx = -t * 26; sc = 1 - t * .03; }
+    } else { // arriving
+      var a = smooth((.45 + d) / .45); op = a;
+      if (pv && pv.kind !== s.kind) { rot = (s.kind === "l" ? 1 : -1) * (1 - a) * 45; sc = lerp((1 + other / own) / 2, 1, a); }
+      else { dx = (1 - a) * 26; sc = .97 + .03 * a; }
+    }
+    e.style.opacity = op;
+    e.style.transform = "translateX(" + dx + "px) rotate(" + rot + "deg) scale(" + sc + ")";
+  }
+  function setCount(s, k, t) {
+    var num = String(k + 1);
+    if (s.numEl.textContent !== num) s.numEl.textContent = num;
+    var tick = 0, op = 1;
+    if (!reduce) { tick = k === 0 ? 0 : (1 - smooth(t / .22)) * .16; op = k === 0 ? 1 : clamp(t / .14, 0, 1); }
+    s.numEl.style.opacity = op;
+    s.numEl.style.transform = "translate(-50%,-50%) scale(" + (1 + tick) + ")";
+    // her leg goes up and comes back down once per number
+    var u = reduce ? 0 : Math.sin(Math.PI * clamp(t, 0, 1));
+    var p = u * (LEG - 1), i = Math.min(LEG - 2, Math.floor(p)), fr = p - i;
+    for (var j = 1; j < LEG; j++) s.frames[j].style.opacity = j <= i ? 1 : (j === i + 1 ? fr : 0);
+  }
+
+  var slots = [
+    { key: function (s) { return (s.who || "") + (s.say || ""); }, set: function (s) { $("sayWho").textContent = WHO[s.who] || ""; $("sayText").textContent = s.say || ""; $("say").className = "say " + (s.who || ""); $("say").style.visibility = s.say ? "visible" : "hidden"; }, node: $("say") },
+    { key: function (s) { return BEATS[s.beat].narr || ""; }, set: function (s) { $("narr").textContent = BEATS[s.beat].narr || ""; }, node: $("narr") },
+    { key: function (s) { return s.cap; }, set: function (s) { $("cap").textContent = s.cap; }, node: $("cap") }
+  ];
+  var shown = -1;
+  function draw(y) {
+    var i = 0;
+    for (var j = N - 1; j >= 0; j--) { if (y >= STEPS[j].start) { i = j; break; } }
+    var s = STEPS[i], local = y - s.start, f;
+    if (i === N - 1 || local <= s.holdPx) f = i; else f = i + clamp((local - s.holdPx) / (TRANS * vh), 0, 1);
+    var near = Math.round(f), q = Math.abs(f - near), i0 = Math.floor(f), i1 = Math.min(N - 1, i0 + 1);
+    var op = {};
+    STEPS.forEach(function (c, k) {
+      place(c, f - k);
+      var w = clamp(1 - Math.abs(f - k), 0, 1), sk = BEATS[c.beat].scene; op[sk] = (op[sk] || 0) + w;
+      var p = k < i ? 1 : k > i ? 0 : clamp(local / c.holdPx, 0, 1);
+      if (c.sheet) {
+        var t = c.pan && c.over > 0 ? smooth((p - c.pan[0]) / (c.pan[1] - c.pan[0])) : 0;
+        c.sheet.style.transform = "translateY(" + (-t * (c.over || 0)) + "px)";
+        if (c.ring) c.el.classList.toggle("tap", k === near && f === near && p >= (c.tapAt || 0));
+      }
+      if (c.count) {
+        var lk, lt;
+        if (k < i) { lk = c.count - 1; lt = 1; } else if (k > i) { lk = 0; lt = 0; }
+        else { var lo = clamp(local, 0, c.holdPx - 1e-3); lk = Math.min(c.count - 1, Math.floor(lo / c.slotPx)); lt = (lo - lk * c.slotPx) / c.slotPx; if (local > c.holdPx) { lk = c.count - 1; lt = 1; } }
+        setCount(c, lk, lt);
+      }
+    });
+    // a scene is fully gone (weight .55) before the next one starts
+    sceneKeys.forEach(function (k) { sceneEls[k].style.opacity = reduce ? ((op[k] || 0) >= .5 ? 1 : 0) : smooth(((op[k] || 0) - .55) / .45); });
+    if (near !== shown) {
+      shown = near; var st = STEPS[near];
+      slots.forEach(function (sl) { sl.set(st); });
+      $("count").textContent = "STEP " + (st.beat + 1) + " OF " + BEATS.length + " · " + BEATS[st.beat].name.toUpperCase();
+      BEATS.forEach(function (b, bi) { b.btn.classList.toggle("on", bi === st.beat); b.btn.classList.toggle("done", bi < st.beat); });
+    }
+    var fade = reduce ? 1 : clamp((.45 - q) / .3, 0, 1);
+    slots.forEach(function (sl) { sl.node.style.opacity = sl.key(STEPS[i0]) === sl.key(STEPS[i1]) ? 1 : fade; });
+    var bt = s.beat, b0 = STEPS.filter(function (x) { return x.beat === bt; })[0].start, nbt = STEPS.filter(function (x) { return x.beat === bt + 1; })[0];
+    var b1 = nbt ? nbt.start : totalPx, btn = BEATS[bt].btn, nxt = BEATS[bt + 1] ? BEATS[bt + 1].btn : btn;
+    var c0 = btn.offsetTop + btn.offsetHeight / 2, c1 = nxt.offsetTop + nxt.offsetHeight / 2, first = BEATS[0].btn, last = BEATS[BEATS.length - 1].btn;
+    var lo0 = first.offsetTop + first.offsetHeight / 2, hi0 = last.offsetTop + last.offsetHeight / 2;
+    $("railFill").style.transform = "scaleY(" + ((lerp(c0, c1, clamp((y - b0) / (b1 - b0), 0, 1)) - lo0) / ((hi0 - lo0) || 1)) + ")";
+  }
+
+  var curY = 0, targetY = 0, raf = 0;
+  function readScroll() { return clamp(-runway.getBoundingClientRect().top, 0, totalPx); }
+  function tick() {
+    raf = 0;
+    var diff = targetY - curY;
+    if (reduce || Math.abs(diff) < .4) curY = targetY; else curY += diff * .22;
+    draw(curY);
+    if (curY !== targetY) raf = requestAnimationFrame(tick);
+  }
+  function onScroll() { targetY = readScroll(); if (!raf) raf = requestAnimationFrame(tick); }
+  function runwayTop() { return runway.getBoundingClientRect().top + window.scrollY; }
+  function beatY(b) { var st = STEPS.filter(function (x) { return x.beat === b; })[0]; return runwayTop() + st.start + 2; }
+  function goBeat(b) { window.scrollTo({ top: beatY(b), behavior: reduce ? "auto" : "smooth" }); }
+  function jump(y) { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, y); targetY = curY = readScroll(); draw(curY); document.documentElement.style.scrollBehavior = ""; }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // phone-width fallback: a simple stacked list
+  (function () {
+    var host = $("slist");
+    BEATS.forEach(function (b, bi) {
+      var it = el("div", "sitem");
+      it.appendChild(el("div", "k", "STEP " + (bi + 1) + " OF " + BEATS.length)); it.appendChild(el("h3", "", b.name));
+      var prevScene = bi > 0 ? BEATS[bi - 1].scene : "";
+      if (b.scene !== prevScene) { var si = el("img", "sc"); si.loading = "lazy"; si.src = "img/" + b.scene; si.alt = ""; it.appendChild(si); }
+      if (b.narr) it.appendChild(el("p", "nr", b.narr));
+      var th = el("div", "th"), caps = [];
+      STEPS.forEach(function (s) {
+        if (s.beat !== bi) return;
+        if (s.say) { var sy = el("div", "say " + s.who); sy.appendChild(el("small", "", WHO[s.who])); sy.appendChild(el("span", "", s.say)); it.appendChild(sy); }
+        var box = el("div", s.kind === "p" ? "tp" : "tl"), im = el("img"); im.loading = "lazy"; im.src = "img/" + (s.img || "exercise.jpg"); im.alt = s.cap; box.appendChild(im); th.appendChild(box);
+        if (caps.indexOf(s.cap) < 0) caps.push(s.cap);
+      });
+      it.appendChild(th); it.appendChild(el("p", "cp", caps.join(" ")));
+      host.appendChild(it);
+    });
+  })();
+
+  function settle() { figrows(); layout(); fit(); relabel(); shown = -1; targetY = curY = readScroll(); draw(curY); }
+  settle();
+  window.addEventListener("resize", settle);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+  if (qs.get("notes")) setNotes(true);
+  window.addEventListener("load", function () {
+    settle();
+    // debug: ?y=1234 (page scroll), ?sec=id&dy=px, ?step=k&t=0..1&tr=0..1 (scene screen k, t through its hold, tr through the next transition), ?tscroll=px (scroll inside the tabs phone), #beat-n
+    var m = /^#beat-(\d)$/.exec(location.hash);
+    if (qs.get("tscroll")) tabView.scrollTop = +qs.get("tscroll");
+    if (qs.get("y")) jump(+qs.get("y"));
+    else if (qs.get("sec")) { var se = $(qs.get("sec")); if (se) jump(se.getBoundingClientRect().top + window.scrollY + (+qs.get("dy") || 0)); }
+    else if (qs.get("step")) { var st = STEPS[+qs.get("step")]; jump(runwayTop() + st.start + (+qs.get("t") || 0) * st.holdPx + (+qs.get("tr") || 0) * TRANS * vh); }
+    else if (m) jump(beatY(+m[1] - 1));
+  });
+  window.__doc = { steps: STEPS, at: function (y) { jump(runwayTop() + y); }, total: function () { return totalPx; } };
+})();
+</script>
+
+
+</body>
+</html>
